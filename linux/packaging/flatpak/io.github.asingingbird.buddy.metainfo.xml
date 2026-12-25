@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.asingingbird.buddy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+
+  <name>Buddy</name>
+  <summary>Bring-your-own-key AI assistant</summary>
+  <name xml:lang="zh-CN">Buddy</name>
+  <summary xml:lang="zh-CN">使用自备 API 密钥的 AI 助手</summary>
+
+  <developer id="io.github.asingingbird">
+    <name>asingingbird</name>
+  </developer>
+
+  <description>
+    <p>
+      Buddy is an AI assistant that talks directly to the model providers you
+      configure with your own API keys. Nothing goes through a Buddy server.
+    </p>
+    <p xml:lang="zh-CN">
+      Buddy 是一款 AI 助手，直接连接你用自己的 API 密钥配置的模型服务商，不经过任何 Buddy 服务器。
+    </p>
+    <ul>
+      <li>Chat with any OpenAI-compatible, Anthropic or Gemini model</li>
+      <li xml:lang="zh-CN">与任意兼容 OpenAI 的模型或 Anthropic、Gemini 模型聊天</li>
+      <li>Generate and edit images</li>
+      <li xml:lang="zh-CN">生成和编辑图片</li>
+      <li>Translate text, with voice input and read-aloud</li>
+      <li xml:lang="zh-CN">翻译文本，支持语音输入和朗读</li>
+      <li>Practice speaking in voice calls with a tutor</li>
+      <li xml:lang="zh-CN">与老师语音通话，练习口语</li>
+      <li>Read text from images with on-device OCR</li>
+      <li xml:lang="zh-CN">使用本地 OCR 提取图片中的文字</li>
+      <li>Run models on-device, without a network connection</li>
+      <li xml:lang="zh-CN">在本地运行模型，无需联网</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.asingingbird.buddy.desktop</launchable>
+
+  <url type="homepage">https://asingingbird.github.io/buddy/</url>
+  <url type="bugtracker">https://github.com/asingingbird/buddy/issues</url>
+  <url type="contact">https://asingingbird.github.io/buddy/support/</url>
+
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-info">mild</content_attribute>
+  </content_rating>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <releases>
+    <release version="1.0.0" date="2026-09-26"/>
+  </releases>
+</component>

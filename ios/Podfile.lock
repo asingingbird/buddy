@@ -1,0 +1,23 @@
+PODS:
+  - Flutter (1.0.0)
+  - onnxruntime-c (1.24.3)
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - onnxruntime-c (~> 1.24.1)
+
+SPEC REPOS:
+  trunk:
+    - onnxruntime-c
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+
+SPEC CHECKSUMS:
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  onnxruntime-c: 4a1a1a81da2087869dc9b6357f182952db2df29c
+
+PODFILE CHECKSUM: 945ab80d045c30036586352be63e9ce54666dbe8
+
+COCOAPODS: 1.17.0

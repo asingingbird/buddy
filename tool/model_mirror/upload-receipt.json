@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "repo": "buddy-models",
+  "sites": [
+    "ai"
+  ],
+  "uploadedAt": "2026-10-08T13:05:53.880947Z",
+  "targetedUploadAddenda": [
+    {
+      "date": "2026-11-17",
+      "sites": [
+        "ai",
+        "cn"
+      ],
+      "record": "the seventeenth review's decisions, 2026-11-17 (SPEECH-38.7 Result)",
+      "note": "Round 79 recorded a targeted LICENSE/NOTICE upload outside model_mirror.dart upload. The original receipt below remains the 2026-10-08 upload, not a current inventory.",
+      "files": [
+        {
+          "path": "models/speech/sensevoice/v1/LICENSE",
+          "bytes": 5306,
+          "sha256": "7dba975a2069691db4992b0592d70828b330d2f8a30a71450f4e152a554e84f8"
+        },
+        {
+          "path": "models/speech/sensevoice/v1/NOTICE",
+          "bytes": 771,
+          "sha256": "f5fe00b1f23b06fb28551e6e14f35f0b89a642dde7001ed25b0f35aaa2aee7fa"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "sites": [
+        "ai",
+        "cn"
+      ],
+      "record": "the eighteenth review's decisions, 2026-11-18 (DOC-V13 Result)",
+      "note": "Round 81 uploaded only the corrected PP-OCRv6 NOTICE with the pinned ModelScope CLI (modelscope==1.35.4, single-file upload). Both sites' file listings afterwards showed this NOTICE and unchanged LICENSE, ppocrv6_det.onnx, ppocrv6_dict.txt and ppocrv6_rec.onnx (the sizes and SHA-256 below in files[]); the downloaded NOTICE from each site is byte-identical to tool/model_mirror/licenses/ppocr/NOTICE.",
+      "files": [
+        {
+          "path": "models/ocr/pp-ocrv6-medium/v1/NOTICE",
+          "bytes": 879,
+          "sha256": "dc5a74863916bc7c5e53ed80c15da6b930adbabae4429a177850ee5dffc473bc"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "sites": [
+        "ai",
+        "cn"
+      ],
+      "record": "docs/IMAGE_TRANSLATION_DESIGN.md (IMG-1 and IMG-3, owner, 2026-11-21)",
+      "note": "Uploaded only models/ocr/pp-ocrv6-small/v1 (PP-OCRv6 small det and rec, the PP-OCRv6 dictionary, the PP-OCRv5 Korean recognizer and dictionary, LICENSE, NOTICE) with the pinned ModelScope CLI (modelscope==1.35.4, folder upload), MODELSCOPE_DOMAIN set per site. verify-remote listed all seven on both sites at the sizes below, and each file downloaded back from each site is byte-identical to the staged one (SHA-256 below).",
+      "files": [
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/NOTICE",
+          "bytes": 1257,
+          "sha256": "ebfaf2b62276b020459425d33ffcabcce1c9bef698a18b4951c977781767ff1c"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/korean_dict.txt",
+          "bytes": 47451,
+          "sha256": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/korean_rec.onnx",
+          "bytes": 13418787,
+          "sha256": "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/ppocrv6_det.onnx",
+          "bytes": 9880512,
+          "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/ppocrv6_dict.txt",
+          "bytes": 74947,
+          "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d"
+        },
+        {
+          "path": "models/ocr/pp-ocrv6-small/v1/ppocrv6_rec.onnx",
+          "bytes": 21159378,
+          "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "sites": [
+        "ai",
+        "cn"
+      ],
+      "record": "owner, 2026-11-21: upload the two Kokoro licence files too",
+      "note": "Uploaded only the kokoro-en NOTICE (updated in the repo, never uploaded) and espeak-ng-COPYING (never uploaded), one file at a time with the pinned ModelScope CLI (modelscope==1.35.4), MODELSCOPE_DOMAIN set per site. verify-remote then found all 37 staged files at their sizes on both sites, and each file downloaded back from each site is byte-identical to tool/model_mirror/licenses/kokoro.",
+      "files": [
+        {
+          "path": "models/speech/kokoro-en/v2/NOTICE",
+          "bytes": 1617,
+          "sha256": "e525cca60c44fb0c8840e79d1c40ef3d92f8af791e59b8e432ea1fd20c2b9d03"
+        },
+        {
+          "path": "models/speech/kokoro-en/v2/espeak-ng-COPYING",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "sites": [
+        "cn",
+        "ai"
+      ],
+      "note": "Uploaded only runtime/onnxruntime with model_mirror.dart upload --only. The CLI returned for every folder; verify-remote with the same --only checks what the sites hold.",
+      "files": [
+        {
+          "path": "models/runtime/onnxruntime/v1/LICENSE",
+          "bytes": 1073,
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+        },
+        {
+          "path": "models/runtime/onnxruntime/v1/NOTICE",
+          "bytes": 1862,
+          "sha256": "59b89bf53862204ab0e14d8851566507c0699beb39131d382f07adc05154db33"
+        },
+        {
+          "path": "models/runtime/onnxruntime/v1/ThirdPartyNotices.txt",
+          "bytes": 338088,
+          "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+        },
+        {
+          "path": "models/runtime/onnxruntime/v1/linux-x86_64/libonnxruntime.so.1.31.0",
+          "bytes": 29345384,
+          "sha256": "469849977cb60744ea160927e1a3a0643fd4c55c0aff743251c6d293402e334e"
+        },
+        {
+          "path": "models/runtime/onnxruntime/v1/macos-aarch64/libonnxruntime.1.31.0.dylib",
+          "bytes": 44830288,
+          "sha256": "2a50a63e7f41f8d4d551d3ee47248df3864f6540109fce8ad520ca3b51af4b70"
+        },
+        {
+          "path": "models/runtime/onnxruntime/v1/windows-x86_64/onnxruntime.dll",
+          "bytes": 17253176,
+          "sha256": "0c42dc4e278f0968fdf9ebf1b1e54a74c657a9942e70803e453c91993451cf4c"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "sites": [
+        "cn",
+        "ai"
+      ],
+      "note": "Uploaded only upscale/realesr-general-x4v3, upscale/realesrgan-x4plus with model_mirror.dart upload --only. The CLI returned for every folder; verify-remote with the same --only checks what the sites hold.",
+      "files": [
+        {
+          "path": "models/upscale/realesr-general-x4v3/v1/LICENSE",
+          "bytes": 1519,
+          "sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2"
+        },
+        {
+          "path": "models/upscale/realesr-general-x4v3/v1/NOTICE",
+          "bytes": 1766,
+          "sha256": "e5aee0689ac49550f06f2b5aeca5c278437ad4a5ea2adb2128a71d5f1953de3d"
+        },
+        {
+          "path": "models/upscale/realesr-general-x4v3/v1/realesr-general-x4v3.onnx",
+          "bytes": 4866418,
+          "sha256": "5518a106453e751655edc12f208973207ab8355d0cafc1816b8a9041b01810dd"
+        },
+        {
+          "path": "models/upscale/realesrgan-x4plus/v1/LICENSE",
+          "bytes": 1519,
+          "sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2"
+        },
+        {
+          "path": "models/upscale/realesrgan-x4plus/v1/NOTICE",
+          "bytes": 1766,
+          "sha256": "e5aee0689ac49550f06f2b5aeca5c278437ad4a5ea2adb2128a71d5f1953de3d"
+        },
+        {
+          "path": "models/upscale/realesrgan-x4plus/v1/RealESRGAN_x4plus.onnx",
+          "bytes": 67051640,
+          "sha256": "bf63beab74f7be18123d07f47e686367ff44d4b937fb0555d561fce10f1c468d"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "models/ocr/picodet-layout/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/ocr/picodet-layout/v1/NOTICE",
+      "bytes": 852,
+      "sha256": "ffcd9261c6c70392aab9e646f7e13055364111a92629f5bec13a07d73da1d76a"
+    },
+    {
+      "path": "models/ocr/picodet-layout/v1/layout_cdla.onnx",
+      "bytes": 7423528,
+      "sha256": "25b1f27ec56aa932a48f30cbd6293c358a156280f4b20b0a973bab210c39f62c"
+    },
+    {
+      "path": "models/ocr/pp-ocrv6-medium/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/ocr/pp-ocrv6-medium/v1/NOTICE",
+      "bytes": 710,
+      "sha256": "eea96279677f0e68148b9d5fc61135c8a87c0cfcc1a40e42773ce922e783d90c"
+    },
+    {
+      "path": "models/ocr/pp-ocrv6-medium/v1/ppocrv6_det.onnx",
+      "bytes": 62032837,
+      "sha256": "eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1"
+    },
+    {
+      "path": "models/ocr/pp-ocrv6-medium/v1/ppocrv6_dict.txt",
+      "bytes": 74947,
+      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d"
+    },
+    {
+      "path": "models/ocr/pp-ocrv6-medium/v1/ppocrv6_rec.onnx",
+      "bytes": 76554979,
+      "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba"
+    },
+    {
+      "path": "models/pronunciation/en/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/pronunciation/en/v1/NOTICE",
+      "bytes": 2291,
+      "sha256": "e766274366fd463596b382dcae49ac9eba9f122e8ec3a383c31421a8d79864f3"
+    },
+    {
+      "path": "models/pronunciation/en/v1/model.int8.onnx",
+      "bytes": 357382272,
+      "sha256": "616794bd723a99e00ed9d1ce5360e7fad9bf66a539ff2d843d4a58c0e5125e70"
+    },
+    {
+      "path": "models/pronunciation/en/v1/vocab.json",
+      "bytes": 1587,
+      "sha256": "f5481b0a50d50e024233be364e5518270ccc5447dea9e0fd01525f0478cab458"
+    },
+    {
+      "path": "models/pronunciation/zh/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/pronunciation/zh/v1/NOTICE",
+      "bytes": 2291,
+      "sha256": "e766274366fd463596b382dcae49ac9eba9f122e8ec3a383c31421a8d79864f3"
+    },
+    {
+      "path": "models/pronunciation/zh/v1/model.int8.onnx",
+      "bytes": 357654698,
+      "sha256": "1c71f0ba8b41b497e53fde52e070a04e7d205c1189e2269ffc1961b2469111c6"
+    },
+    {
+      "path": "models/pronunciation/zh/v1/vocab.json",
+      "bytes": 4637,
+      "sha256": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+    },
+    {
+      "path": "models/speech/kokoro-en/v2/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/speech/kokoro-en/v2/NOTICE",
+      "bytes": 916,
+      "sha256": "ba2b532f71f98a9ee422bc77a4a5b5f2f241b68fb48524a1319fcdff97d8a10a"
+    },
+    {
+      "path": "models/speech/kokoro-en/v2/kokoro-multi-lang-v1_0.tar.bz2",
+      "bytes": 349418188,
+      "sha256": "c133d26353d776da730870dac7da07dbfc9a5e3bc80cc5e8e83ab6e823be7046"
+    },
+    {
+      "path": "models/speech/melotts-zh-en/v1/LICENSE",
+      "bytes": 1053,
+      "sha256": "88a50e5a02bbc2a5c2f084dc19da751aa97b1690f5fda76cd8005c8634d1ca70"
+    },
+    {
+      "path": "models/speech/melotts-zh-en/v1/NOTICE",
+      "bytes": 464,
+      "sha256": "8294fbbf986b1adb56ccad51504de3e9df44e89d99848ea456ec1152a855f463"
+    },
+    {
+      "path": "models/speech/melotts-zh-en/v1/vits-melo-tts-zh_en.tar.bz2",
+      "bytes": 167006755,
+      "sha256": "e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514"
+    },
+    {
+      "path": "models/speech/qwen3-asr-0.6b/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/speech/qwen3-asr-0.6b/v1/NOTICE",
+      "bytes": 805,
+      "sha256": "06d310e123c9c62365f2eadc9facc0ce3c71e2c75936462c6a8e68d68eb985a3"
+    },
+    {
+      "path": "models/speech/qwen3-asr-0.6b/v1/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.tar.bz2",
+      "bytes": 878702423,
+      "sha256": "393f8a14e2f5fb96746aaab342997a40641001fbd5bf9592a080a8329178ee96"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/NOTICE",
+      "bytes": 805,
+      "sha256": "06d310e123c9c62365f2eadc9facc0ce3c71e2c75936462c6a8e68d68eb985a3"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/conv_frontend.onnx",
+      "bytes": 48080441,
+      "sha256": "fa894a4ba53da6a4238f2a6ca0b09362e505d39cecbd646051b033e2e8d7e2fb"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/decoder.int8.onnx",
+      "bytes": 2037458645,
+      "sha256": "c43c853fa6e97d08365cb8a5502b360b595cd43c00dc60e4d8ca7cc18cad460b"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/encoder.int8.onnx",
+      "bytes": 314222162,
+      "sha256": "436fbd910a0c8914851e5ac1354e807be9f283d08a5da728adaa609731c41469"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/tokenizer/config.json",
+      "bytes": 6193,
+      "sha256": "76d3ae4601ce939830b2517f4a6cadb86cc51316c3900af6b020b051c21a478c"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/tokenizer/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/tokenizer/tokenizer_config.json",
+      "bytes": 12487,
+      "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+    },
+    {
+      "path": "models/speech/qwen3-asr-1.7b/v1/tokenizer/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "path": "models/speech/sensevoice/v1/LICENSE",
+      "bytes": 1062,
+      "sha256": "4bc3bffe14ebe38cc67309991e04f92866835eac1c5e2e1abd37163f67c6de5f"
+    },
+    {
+      "path": "models/speech/sensevoice/v1/NOTICE",
+      "bytes": 749,
+      "sha256": "fd95ef1c49aa853b8e8fb496ec507023de64b64b8206c8d90f301f549cf3a236"
+    },
+    {
+      "path": "models/speech/sensevoice/v1/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+      "bytes": 163002883,
+      "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e"
+    },
+    {
+      "path": "models/vad/silero/v1/LICENSE",
+      "bytes": 1075,
+      "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+    },
+    {
+      "path": "models/vad/silero/v1/NOTICE",
+      "bytes": 623,
+      "sha256": "69ccc446e6f16de8ef07d99cf76d3b69bc16c70f455b8609799adb4e2a3da457"
+    },
+    {
+      "path": "models/vad/silero/v1/silero_vad.onnx",
+      "bytes": 643854,
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+    }
+  ]
+}

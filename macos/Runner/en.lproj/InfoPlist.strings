@@ -1,0 +1,3 @@
+/* App-provided permission descriptions; system buttons are localized by macOS. */
+"NSMicrophoneUsageDescription" = "Buddy uses the microphone for dictation, voice conversations and speaking practice.";
+"NSLocalNetworkUsageDescription" = "Buddy connects to local AI servers and proxies you configure, such as Ollama, LM Studio or a proxy on another device.";

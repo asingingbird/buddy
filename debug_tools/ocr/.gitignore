@@ -1,0 +1,4 @@
+assets/
+.dart_tool/
+pubspec.lock
+layout/

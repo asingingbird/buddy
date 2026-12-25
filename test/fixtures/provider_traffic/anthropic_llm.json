@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "provider": "anthropic",
+  "feature": "llm",
+  "provenance": "documented-not-recorded",
+  "timing": "illustrative-not-observed-microseconds",
+  "sources": [
+    "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/tests/lib/streaming/fixtures/tool_use_response.txt",
+    "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/tests/lib/streaming/fixtures/basic_response.txt"
+  ],
+  "notes": "Official SDK example fixtures, text/IDs redacted; basic follow-up model normalized to match tool round. Attachment is a sanitized local text file. Not recorded by Buddy.",
+  "scenario": {
+    "model": "claude-sonnet-4-20250514",
+    "tools": [
+      "get_weather"
+    ],
+    "attachment": true
+  },
+  "entries": [
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "message_start",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_start",
+        "message": {
+          "id": "msg_fixture",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-sonnet-4-20250514",
+          "content": [],
+          "stop_reason": null,
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 377,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 1,
+            "service_tier": "standard"
+          }
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_start",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_start",
+        "index": 0,
+        "content_block": {
+          "type": "text",
+          "text": ""
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "ping",
+      "gap_us": 1000,
+      "data": {
+        "type": "ping"
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 0,
+        "delta": {
+          "type": "text_delta",
+          "text": "<text>"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 0,
+        "delta": {
+          "type": "text_delta",
+          "text": "<text>"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_stop",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_stop",
+        "index": 0
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_start",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_start",
+        "index": 1,
+        "content_block": {
+          "type": "tool_use",
+          "id": "toolu_fixture",
+          "name": "get_weather",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {}
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 1,
+        "delta": {
+          "type": "input_json_delta",
+          "partial_json": ""
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 1,
+        "delta": {
+          "type": "input_json_delta",
+          "partial_json": "{\"locati"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 1,
+        "delta": {
+          "type": "input_json_delta",
+          "partial_json": "on\": \"<"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 1,
+        "delta": {
+          "type": "input_json_delta",
+          "partial_json": "te"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 1,
+        "delta": {
+          "type": "input_json_delta",
+          "partial_json": "xt>\"}"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "content_block_stop",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_stop",
+        "index": 1
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "message_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_delta",
+        "delta": {
+          "stop_reason": "tool_use",
+          "stop_sequence": null
+        },
+        "usage": {
+          "output_tokens": 65
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": "message_stop",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_stop"
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "message_start",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_start",
+        "message": {
+          "id": "msg_fixture_2",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-sonnet-4-20250514",
+          "content": [],
+          "stop_reason": null,
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 11,
+            "output_tokens": 1
+          }
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "content_block_start",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_start",
+        "index": 0,
+        "content_block": {
+          "type": "text",
+          "text": ""
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "ping",
+      "gap_us": 1000,
+      "data": {
+        "type": "ping"
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 0,
+        "delta": {
+          "type": "text_delta",
+          "text": "<text>"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 0,
+        "delta": {
+          "type": "text_delta",
+          "text": "<text>"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "content_block_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_delta",
+        "index": 0,
+        "delta": {
+          "type": "text_delta",
+          "text": "<text>"
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "content_block_stop",
+      "gap_us": 1000,
+      "data": {
+        "type": "content_block_stop",
+        "index": 0
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "message_delta",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_delta",
+        "delta": {
+          "stop_reason": "end_turn",
+          "stop_sequence": null
+        },
+        "usage": {
+          "output_tokens": 6
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": "message_stop",
+      "gap_us": 1000,
+      "data": {
+        "type": "message_stop"
+      }
+    }
+  ]
+}

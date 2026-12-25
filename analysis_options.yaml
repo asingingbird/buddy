@@ -1,0 +1,35 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "lib/l10n/app_localizations.dart"
+    - "lib/l10n/app_localizations_en.dart"
+    - "lib/l10n/app_localizations_zh.dart"
+    # The packages under packages/, each named:
+    #   packages/dart_onnx: analyzed with its own package config and lockfile
+    #     in CI and release verify (tool/verify.dart).
+    #   packages/desktop_drop: vendored from upstream (its NOTICE lists
+    #     Buddy's changes), not analyzed.
+    #   packages/pasteboard: vendored from upstream (its NOTICE lists
+    #     Buddy's changes), not analyzed.
+    - packages/**
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    require_trailing_commas: true
+    avoid_print: true
+    prefer_relative_imports: true
+    directives_ordering: true
+    unawaited_futures: true

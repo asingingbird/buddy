@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "provider": "openai",
+  "feature": "llm",
+  "provenance": "documented-not-recorded",
+  "timing": "illustrative-not-observed-microseconds",
+  "sources": [
+    "https://developers.openai.com/api/docs/guides/function-calling",
+    "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/How_to_stream_completions.ipynb"
+  ],
+  "notes": "Assembled documented Chat Completions delta/tool example and text stream; attachment is a sanitized local text file. Not a live capture.",
+  "scenario": {
+    "model": "gpt-4o",
+    "tools": [
+      "get_weather"
+    ],
+    "attachment": true
+  },
+  "entries": [
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "id": "call_fixture",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": ""
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"location\":"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "\"<text>\"}"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {},
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": "[DONE]"
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "role": "assistant",
+              "content": ""
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": "<text>"
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "id": "chatcmpl-fixture",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "gpt-4o",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {},
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": null,
+      "gap_us": 1000,
+      "data": "[DONE]"
+    }
+  ]
+}

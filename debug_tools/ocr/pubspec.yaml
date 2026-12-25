@@ -1,0 +1,18 @@
+name: ocr_debug_tools
+description: >-
+  Debug/QA tools for the OCR pipeline (PP-OCRv6 det+rec via dart_onnx). They run
+  the APP's real OcrEngine and LayoutAnalyzer (imported from package:buddy) so
+  inference stays aligned with what ships — see docs/ARCHITECTURE.md §1.4.
+publish_to: none
+environment:
+  sdk: ^3.8.1
+dependencies:
+  buddy:
+    path: ../..
+  # The same vendored copy the app uses, so the tools cannot drift from it.
+  dart_onnx:
+    path: ../../packages/dart_onnx
+  image: ^4.3.0
+  ffi: ^2.1.0
+dev_dependencies:
+  test: ^1.25.0

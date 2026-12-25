@@ -1,0 +1,22 @@
+Twemoji Mozilla (TwemojiMozilla.ttf)
+====================================
+
+Bundled to render country-flag emoji (regional-indicator sequences) on
+platforms whose system emoji font omits flag glyphs — notably Linux, where
+Noto Color Emoji ships no flag glyphs and flags would otherwise fall back to
+plain letter pairs (e.g. "US").
+
+Source:  https://github.com/mozilla/twemoji-colr  (v0.7.0, "Twemoji Mozilla")
+Artwork: Twitter Emoji (Twemoji) — https://github.com/twitter/twemoji
+
+Modified: Buddy ships a subset of this font that keeps only the flag glyphs
+(the regional indicators U+1F1E6–U+1F1FF, U+1F3F4 and the tag characters),
+made with fontTools pyftsubset. The glyphs themselves are unchanged.
+
+License
+-------
+The Twemoji graphics are licensed under CC-BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Copyright 2020 Twitter, Inc and other contributors.
+The twemoji-colr build tooling is licensed under Apache-2.0.

@@ -1,0 +1,166 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 398348,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "city",
+    "name": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "countrycode": "CN",
+    "extent": [
+     121.4525228,
+     31.4095409,
+     123.225706,
+     30.7175491
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.5397849,
+     31.2232671
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 9500696402,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "district",
+    "name": "浦东",
+    "city": "南通市",
+    "state": "江苏省",
+    "country": "中国",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.4587106,
+     32.4226577
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 12323964876,
+    "osm_key": "highway",
+    "osm_value": "bus_stop",
+    "type": "house",
+    "name": "浦东",
+    "street": "象山-义乌",
+    "locality": "庙树塘",
+    "district": "长街镇",
+    "city": "宁波市",
+    "state": "浙江省",
+    "country": "中国",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.7368868,
+     29.2302195
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 7116961552,
+    "osm_key": "railway",
+    "osm_value": "stop",
+    "type": "house",
+    "name": "浦东大道",
+    "street": "浦东大道",
+    "locality": "陆家嘴",
+    "district": "陆家嘴街道",
+    "city": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "postcode": "200082",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.5149527,
+     31.2423591
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 513237664,
+    "osm_key": "railway",
+    "osm_value": "station",
+    "type": "house",
+    "name": "浦东大道",
+    "street": "浦东大道地道",
+    "district": "洋泾街道",
+    "city": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "postcode": "200120",
+    "countrycode": "CN",
+    "extent": [
+     121.5147427,
+     31.2428312,
+     121.5153341,
+     31.2413089
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.5150384,
+     31.24207
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 230069192,
+    "osm_key": "railway",
+    "osm_value": "station",
+    "type": "house",
+    "name": "浦东1号2号航站楼",
+    "street": "P2",
+    "district": "祝桥镇",
+    "city": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "countrycode": "CN",
+    "extent": [
+     121.8008807,
+     31.1541821,
+     121.8026531,
+     31.1506816
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.8017619,
+     31.1524464
+    ]
+   }
+  }
+ ]
+}

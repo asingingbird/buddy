@@ -1,0 +1,37 @@
+Kokoro (multi-language, v1.0)
+=============================
+
+Original model : Kokoro-82M v1.0, by hexgrad
+                 https://huggingface.co/hexgrad/Kokoro-82M
+License        : Apache License, Version 2.0 (see LICENSE)
+
+Redistributed  : ONNX export packaged by sherpa-onnx, k2-fsa
+                 kokoro-multi-lang-v1_0
+                 https://github.com/k2-fsa/sherpa-onnx
+
+Changes: none by this mirror. The archive is a byte-identical copy of the
+published sherpa-onnx release asset. No retraining or fine-tuning.
+
+Creative Commons attribution
+----------------------------
+
+The Kokoro v1.0 training set included CC BY audio, which the upstream model
+card requires be credited:
+
+  Koniwa `tnc`  — <1h  — CC BY 3.0
+                  https://github.com/koniwa/koniwa
+                  https://creativecommons.org/licenses/by/3.0/deed.ja
+  SIWIS         — <11h — CC BY 4.0
+                  https://datashare.ed.ac.uk/handle/10283/2353
+
+espeak-ng data (GPL-3.0-or-later)
+---------------------------------
+
+The archive also contains espeak-ng-data/, compiled espeak-ng language data
+that sherpa-onnx copies unchanged into its Kokoro packs from its release asset
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2
+Buddy does not use these files. eSpeak NG is released under the GNU General
+Public License, version 3 or later; the license text is in espeak-ng-COPYING.
+Source code: https://github.com/espeak-ng/espeak-ng
+sherpa-onnx builds espeak-ng from https://github.com/csukuangfj/espeak-ng
+(commit ed530aa113046142eb5115cf2fc9157854d0ffe1 in sherpa-onnx 1.13.8).

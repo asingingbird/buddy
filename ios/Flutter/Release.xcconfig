@@ -1,0 +1,5 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
+#include "Generated.xcconfig"
+// Local signing: DEVELOPMENT_TEAM from the untracked apple-signing.xcconfig
+// at the repository root (README, "Signing on your own Mac").
+#include? "../../apple-signing.xcconfig"

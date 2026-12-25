@@ -1,0 +1,12 @@
+dbus 0.7.15 — MPL-2.0
+Copyright the dbus.dart contributors.
+
+Buddy includes the unmodified Dart dbus package through desktop_drop.
+Its covered source is available without charge at:
+https://pub.dev/packages/dbus/versions/0.7.15
+Exact release archive: https://pub.dev/api/archives/dbus-0.7.15.tar.gz
+Upstream: https://github.com/canonical/dbus.dart
+
+Your rights to this covered source are governed by the Mozilla Public License,
+version 2.0. The package's full MPL-2.0 text is collected by Flutter and shown
+on this same Open-source licenses screen.

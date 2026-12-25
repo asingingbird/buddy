@@ -1,0 +1,19 @@
+pasteboard 0.6.2, copyright Mixin Network and contributors, Apache-2.0.
+Source: https://pub.dev/packages/pasteboard/versions/0.6.2
+Upstream: https://github.com/MixinNetwork/flutter-plugins/tree/main/packages/pasteboard
+
+Buddy vendors the production sources unchanged except:
+- Removes pub workspace resolution for the local path dependency.
+- Windows Pasteboard.files reads each copied path using a queried character
+  count and a dynamically sized string (windows/clipboard_path.h), rather than
+  a MAX_PATH buffer given a byte count, which a path of 260 to 519 characters
+  overran; it also unlocks the clipboard data it locked.
+- Adds the portable clipboard_path.h reader's native regression test
+  (windows/test/clipboard_path_test.cpp).
+- Windows Pasteboard.image's CreateBMPFile reads the bitmap through the
+  screen's DC, released at once, without selecting it into a DC, and frees
+  its BITMAPINFO; upstream left the bitmap selected into a memory DC made
+  from the desktop window's DC and released neither, so the caller's
+  DeleteObject failed and every read kept the picture's pixels.
+
+The original Apache-2.0 license is retained in LICENSE.

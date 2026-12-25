@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_background_channel">正在完成回复和图片</string>
+    <string name="stream_background_channel_description">Buddy 在后台时继续完成正在生成的回复和图片。</string>
+    <string name="stream_background_title">Buddy 仍在工作</string>
+    <plurals name="stream_background_replies">
+        <item quantity="other">正在完成 %d 个回复或图片。点击返回 Buddy。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,12 @@
+flutter_launcher_icons:
+  image_path: "assets/icon/buddy_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+  windows:
+    generate: true
+    icon_size: 256
+  adaptive_icon_background: "#0077B6"
+  adaptive_icon_foreground: "assets/icon/buddy_icon_foreground.png"

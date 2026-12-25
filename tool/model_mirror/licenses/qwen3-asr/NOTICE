@@ -1,0 +1,18 @@
+Qwen3-ASR (0.6B / 1.7B)
+=======================
+
+Original model : Qwen3-ASR, by the Qwen team, Alibaba Cloud
+                 https://huggingface.co/Qwen
+License        : Apache License, Version 2.0 (see LICENSE)
+
+Redistributed  : int8 ONNX exports
+                 0.6B — sherpa-onnx release archive, k2-fsa
+                        https://github.com/k2-fsa/sherpa-onnx
+                 1.7B — loose ONNX exports published on ModelScope
+                        https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx
+
+Changes: none by this mirror. The files are byte-identical copies of the
+published ONNX exports. No retraining or fine-tuning.
+
+The 1.7B model is mirrored as loose files rather than an archive because its
+decoder alone exceeds the 2 GB asset limit of the original release channel.

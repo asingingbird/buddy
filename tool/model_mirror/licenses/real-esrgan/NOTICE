@@ -1,0 +1,33 @@
+Real-ESRGAN, converted to ONNX
+==============================
+
+Original project: Real-ESRGAN, by Xintao Wang, Liangbin Xie, Chao Dong and
+                  Ying Shan
+                  https://github.com/xinntao/Real-ESRGAN
+License         : BSD-3-Clause (see LICENSE)
+
+Converted       : the PyTorch weights Real-ESRGAN publishes, exported to ONNX
+                  by tool/upscale/convert.py in picos
+                  (https://github.com/asingingbird/picos), which rebuilds the
+                  networks from Real-ESRGAN's SRVGGNetCompact (BSD-3-Clause)
+                  and BasicSR's RRDBNet (Apache-2.0, Copyright 2018-2022
+                  BasicSR Authors):
+
+  upscale/realesr-general-x4v3/v1/realesr-general-x4v3.onnx
+    from     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
+    SHA-256  8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292
+    network  SRVGGNetCompact, 32 convolutions of 64 features, PReLU, 4x
+
+  upscale/realesrgan-x4plus/v1/RealESRGAN_x4plus.onnx
+    from     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+    SHA-256  4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1
+    network  RRDBNet, 23 blocks of 64 features, 4x (the `params_ema` weights)
+
+Changes: none to the weights, which stay float32. Each file is the network
+exported with PyTorch 2.15.0's TorchScript exporter at ONNX opset 17: input
+`input`, 1 x 3 x H x W RGB in 0..1; output `output`, 1 x 3 x 4H x 4W, with
+H and W free. tool/model_mirror/sources.json pins each file's size and
+SHA-256; the conversion script reproduces them byte for byte.
+
+Mirrored for picos, the same owner's image viewer, which offers AI upscaling.
+Buddy does not download these files.

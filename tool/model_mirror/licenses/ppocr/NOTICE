@@ -1,0 +1,17 @@
+PP-OCRv6 medium (detection, recognition, dictionary)
+=============================================
+
+Original model : PP-OCRv6, by the PaddlePaddle Authors (PaddleOCR)
+                 https://github.com/PaddlePaddle/PaddleOCR
+License        : Apache License, Version 2.0 (see LICENSE)
+
+Redistributed  : Official PaddlePaddle PP-OCRv6 medium ONNX exports
+                 https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_onnx
+                 https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx
+                 ppocrv6_det.onnx, ppocrv6_rec.onnx
+Dictionary     : ppocrv6_dict.txt distributed by GreatV/oar-ocr v0.7.0
+                 https://github.com/GreatV/oar-ocr/releases/tag/v0.7.0
+
+Changes: none by this mirror. Downloaded on demand, not bundled as application
+assets. sources.json pins the exact source revisions, sizes and SHA-256 hashes.
+No retraining.

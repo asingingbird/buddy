@@ -1,0 +1,198 @@
+name: Docs
+
+# Builds the bilingual user documentation in website/, together with the
+# signed apt repository from the latest published release (served under /apt,
+# the URL the install page tells users to add), and publishes the result to
+# this repository's gh-pages branch, which serves it on GitHub Pages.
+#
+# The public site always describes the latest RELEASED version. A push to main
+# only builds it, so a broken page or link fails early, but publishes nothing:
+# documentation for unreleased work must not reach users. The site is
+# published when a stable release is published, from that release's tag, or
+# by running this workflow by hand with a release tag.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "PRIVACY.md"
+      - "TERMS.md"
+      - "LICENSE"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - "PRIVACY.md"
+      - "TERMS.md"
+      - "LICENSE"
+      - ".github/workflows/docs.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: >-
+          Release tag to publish the site from (for example v1.0.0). Leave
+          empty to use this repository's latest published stable release (a
+          release rolled back by docs/RELEASE.md §9.2 is a pre-release here).
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ (github.event_name == 'push' || github.event_name == 'pull_request') && format('check-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: false
+
+env:
+  PAGES_BRANCH: gh-pages
+
+jobs:
+  build:
+    name: Build and publish site
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      # Which release, if any, this run publishes. Pushes and pull requests
+      # publish nothing. A published pre-release does not replace the site.
+      - name: Decide what to publish
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag=""
+          case "$EVENT" in
+            release)
+              if [ "$PRERELEASE" = "true" ]; then
+                echo "::notice::$RELEASE_TAG is a pre-release; the public site stays on the last stable release."
+              else
+                tag="$RELEASE_TAG"
+              fi
+              ;;
+            workflow_dispatch)
+              tag="$INPUT_TAG"
+              if [ -z "$tag" ]; then
+                tag="$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts \
+                  --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')"
+              fi
+              if [ -z "$tag" ]; then
+                echo "::error::No published stable release to publish the site from."
+                exit 1
+              fi
+              gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease \
+                --jq 'if .isDraft or .isPrerelease then error("not a published stable release") else empty end'
+              ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then
+            echo "Publishing the site from $tag."
+          else
+            echo "Build check only; nothing is published."
+          fi
+
+      # A publishing run checks out the release tag, so the site matches what
+      # users installed, never later work on main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.target.outputs.tag || github.sha }}
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: website/requirements.lock
+
+      - run: pip install --require-hashes -r website/requirements.lock
+
+      # --strict turns a broken link or a page missing from one language into
+      # a failed build rather than a published 404.
+      - name: Build (strict)
+        run: mkdocs build -f website/mkdocs.yml --strict
+
+      # The apt repository comes from the release being published. A release
+      # without it fails the run before Publish, which replaces gh-pages whole:
+      # publishing would take the live /apt away, and every machine with
+      # Buddy's apt source would fail `apt update` (release.yml's
+      # linux-publish attaches it to every draft it makes).
+      - name: Add the apt repository from the release
+        if: steps.target.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          set -euo pipefail
+          asset="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[].name | select(startswith("buddy-apt-repo-"))' | head -1)"
+          if [ -z "$asset" ]; then
+            echo "::error::Release $TAG has no buddy-apt-repo-* asset; attach the apt repository (release.yml linux-publish) and run Docs by hand with the tag (docs/RELEASE.md §6.2)."
+            exit 1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP"
+          mkdir -p build/website/apt
+          tar -xzf "$RUNNER_TEMP/$asset" -C build/website/apt
+          test -f build/website/apt/InRelease
+
+      # The file Check for updates reads in every build downloaded from the
+      # site or the public release page, or installed from /apt
+      # (https://asingingbird.github.io/buddy/latest.json): the version, the
+      # release page and each channel's download on this repository's release.
+      # The App Store, Google Play, Microsoft Store and Flathub builds never
+      # read it. A release that can't be read (not made yet, or still a draft)
+      # fails the run, so the site is never published pointing every download
+      # at a page that isn't there. Nor one marked a pre-release: §9.2 marks a
+      # rolled-back release so, and publishing it would offer the pulled build
+      # again.
+      - name: Write latest.json
+        if: steps.target.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if ! names="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[].name')"; then
+            echo "::error::Could not read the release $TAG in $GITHUB_REPOSITORY: create it with its downloads, then run Docs by hand with the tag (docs/RELEASE.md §8)."
+            exit 1
+          fi
+          prerelease="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease \
+            --jq '.isPrerelease')"
+          if [ "$prerelease" = "true" ]; then
+            echo "::error::The release $TAG in $GITHUB_REPOSITORY is a pre-release (rolled back, docs/RELEASE.md §9.2); publish the site from a stable release's tag."
+            exit 1
+          fi
+          args=(--tag "$TAG")
+          while IFS= read -r name; do
+            if [ -n "$name" ]; then args+=(--asset "$name"); fi
+          done <<< "$names"
+          if [ -f build/website/apt/InRelease ]; then args+=(--apt); fi
+          python3 tool/release/latest_json.py "${args[@]}" > build/website/latest.json
+          cat build/website/latest.json
+
+      # Replaces this repository's gh-pages branch with this one commit,
+      # authored by asingingbird, so the Pages history never holds anything but
+      # the current site. .nojekyll stops Pages rewriting the output.
+      - name: Publish to gh-pages
+        if: steps.target.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          set -euo pipefail
+          cd build/website
+          touch .nojekyll
+          git init -q -b "$PAGES_BRANCH"
+          git config user.name "asingingbird"
+          git config user.email "37491891+asingingbird@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish site for $TAG"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:${PAGES_BRANCH}"
+          echo "Published to https://github.com/${GITHUB_REPOSITORY}/tree/${PAGES_BRANCH}"

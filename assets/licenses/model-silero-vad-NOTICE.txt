@@ -1,0 +1,16 @@
+Silero VAD
+==========
+
+Original model : Silero VAD, by the Silero Team
+                 https://github.com/snakers4/silero-vad
+License        : MIT (see LICENSE)
+
+Redistributed  : silero_vad.onnx — the ONNX model Buddy ships as an
+                 application asset, mirrored byte-identically.
+
+Changes: none by this mirror. No retraining or fine-tuning.
+
+Provenance note: this file has been bundled in the Buddy repository since
+commit c28d55e. The exact upstream release URL was not recorded at the time, so
+the mirror publishes the committed asset itself, pinned by size and SHA-256 in
+tool/model_mirror/sources.json.

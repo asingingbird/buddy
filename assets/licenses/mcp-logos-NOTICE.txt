@@ -1,0 +1,54 @@
+GitHub and Context7 logos beside the built-in MCP servers
+=========================================================
+
+Settings > MCP servers leads the two servers Buddy comes with, GitHub and
+Context7, with their own logos (lib/features/settings/mcp/mcp_widgets.dart).
+Both are the owners' SVG files from assets/brand/, drawn as the owners made
+them, with the one change to Context7's file given below:
+
+GitHub (github-mark.svg)
+    The GitHub mark, icons/mark-github-24.svg of the Octicons set.
+    Copyright (c) 2026 GitHub Inc., released under the MIT license (see
+    below).
+    https://github.com/primer/octicons, release
+    @primer/octicons-react-symbols@0.9.0
+
+Context7 (context7-icon.svg)
+    The Context7 icon, public/context7-icon-green.svg of the Context7
+    repository, at commit 2c58674c313d45194ec7333f8ee3c6e811d742fa.
+    Copyright (c) 2021 Upstash, Inc., released under the MIT license (see
+    below).
+    https://github.com/upstash/context7
+    Changed: the green badge's `style` attribute is dropped. It repeats the
+    badge's `fill="#059669"` and adds a second fill in the display-p3 colour
+    space that Buddy's SVG renderer cannot read, which left the badge
+    transparent. Every shape and colour is as the owner drew it.
+
+The names and logos are trademarks of their owners, GitHub, Inc. and
+Upstash, Inc. Buddy shows them only to tell the two servers apart, and is
+not affiliated with or endorsed by either company.
+
+MIT License (the GitHub mark and the Context7 icon)
+---------------------------------------------------
+
+Copyright (c) 2026 GitHub Inc.
+Copyright (c) 2021 Upstash, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

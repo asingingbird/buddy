@@ -1,0 +1,78 @@
+# Uncomment this line to define a global platform for your project
+platform :ios, '15.1'
+
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
+  unless File.exist?(generated_xcode_build_settings_path)
+    raise "#{generated_xcode_build_settings_path} must exist. If you're running pod install manually, make sure flutter pub get is executed first"
+  end
+
+  File.foreach(generated_xcode_build_settings_path) do |line|
+    matches = line.match(/FLUTTER_ROOT\=(.*)/)
+    return matches[1].strip if matches
+  end
+  raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Generated.xcconfig, then run flutter pub get"
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+flutter_ios_podfile_setup
+
+target 'Runner' do
+  use_frameworks!
+
+  # OCR (the OCR tool and Translate's picture mode) runs PP-OCRv6 small via
+  # the pure-Dart dart_onnx FFI package, which needs a real ONNX Runtime
+  # exporting the ORT C API. On iOS sherpa_onnx links its own ORT into its
+  # SherpaOnnxC framework, which exports only SherpaOnnx* symbols, so dart_onnx
+  # cannot reuse it the way it does on Android, Linux and Windows. We ship a
+  # SEPARATE official ORT here; the two runtimes are isolated (sherpa's is
+  # internal) so there's no duplicate-symbol clash, and this pin is
+  # independent of sherpa's ORT version. A move needs OCR checked on an
+  # iPhone, and the ONNX Runtime notice (assets/licenses/onnxruntime-NOTICE.txt)
+  # names the locked version: test/bundled_licenses_test.dart reads it here.
+  pod 'onnxruntime-c', '~> 1.24.1'
+
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  target 'RunnerTests' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+  end
+
+  # onnxruntime-c is a STATIC framework: its code links into the Runner
+  # executable, but nothing in native (ObjC/Swift) code references it — only
+  # Dart FFI does, at runtime via DynamicLibrary.process(). Without a link-time
+  # reference the linker dead-strips the ORT entry point, so process() can't
+  # find OrtGetApiBase and OCR fails with "ONNX Runtime library not found".
+  # Force the linker to KEEP the ORT C-API entry point (it drags in the rest of
+  # the runtime it needs), making the symbol resident in the process image.
+  installer.aggregate_targets.each do |aggregate_target|
+    aggregate_target.user_project.native_targets.each do |native_target|
+      next unless native_target.name == 'Runner'
+      native_target.build_configurations.each do |config|
+        config.build_settings['OTHER_LDFLAGS'] ||= ['$(inherited)']
+        flags = config.build_settings['OTHER_LDFLAGS']
+        flags = [flags] unless flags.is_a?(Array)
+        unless flags.any? { |f| f.include?('_OrtGetApiBase') }
+          flags << '-Wl,-u,_OrtGetApiBase'
+        end
+        config.build_settings['OTHER_LDFLAGS'] = flags
+      end
+    end
+    aggregate_target.user_project.save
+  end
+end

@@ -1,0 +1,157 @@
+# Buddy user documentation — bilingual (English / 简体中文).
+#
+# Build:   pip install -r website/requirements.txt && mkdocs build -f website/mkdocs.yml
+# Preview: mkdocs serve -f website/mkdocs.yml
+#
+# Pages live in website/content/<lang>/ with the SAME file names in each
+# language; mkdocs-static-i18n pairs them and adds the language switcher.
+site_name: Buddy
+site_description: Bring-your-own-key AI assistant
+site_url: https://asingingbird.github.io/buddy/
+edit_uri: ""
+
+docs_dir: content
+site_dir: ../build/website
+validation:
+  links:
+    anchors: warn
+
+theme:
+  name: material
+  logo: assets/icon.png
+  favicon: assets/icon.png
+  # System fonts only: the theme otherwise loads Roboto from Google Fonts,
+  # which sends every visitor's IP address to Google.
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  # Lets the legal pages include LICENSE, TERMS.md and PRIVACY.md from the
+  # repository root, so the published text can never drift from the source.
+  # The path is relative to where mkdocs runs: the repository root.
+  - pymdownx.snippets:
+      base_path: .
+      check_paths: true
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: false
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          site_description: 使用你自己 API 密钥的 AI 助手
+          nav_translations:
+            Home: 首页
+            Install: 安装
+            Linux: Linux
+            macOS: macOS
+            Windows: Windows
+            Android: Android
+            iPhone and iPad: iPhone 和 iPad
+            Platforms: 平台
+            Getting started: 快速上手
+            Providers and models: 服务商与模型
+            On-device models: 本地模型
+            Tools: 工具
+            Web access: 联网访问
+            MCP servers: MCP 服务器
+            Chat: 聊天
+            Draw: 画图
+            Workshop: 工坊
+            Agents: 智能体
+            Call: 通话
+            Translate: 翻译
+            OCR: OCR
+            Scribe: 写作
+            Lookup: 词典
+            Weather: 天气
+            Convert: 换算
+            Settings: 设置
+            Voice and speech: 语音
+            Backup and restore: 备份与恢复
+            Privacy: 隐私
+            Troubleshooting: 常见问题
+            Support: 支持
+            Legal: 法律信息
+            Privacy policy: 隐私政策
+            Terms of use: 使用条款
+            License: 许可证
+
+nav:
+  - Home: index.md
+  - Install:
+      - Linux: install/linux.md
+      - macOS: install/macos.md
+      - Windows: install/windows.md
+      - Android: install/android.md
+      - iPhone and iPad: install/ios.md
+      - Platforms: install/other.md
+  - Getting started: getting-started.md
+  - Providers and models:
+      - Providers and models: providers.md
+      - On-device models: on-device.md
+  - Tools:
+      - Chat: tools/chat.md
+      - Draw: tools/draw.md
+      - Workshop: tools/workshop.md
+      - Call: tools/call.md
+      - Translate: tools/translate.md
+      - OCR: tools/ocr.md
+      - Scribe: tools/scribe.md
+      - Lookup: tools/lookup.md
+      - Weather: tools/weather.md
+      - Convert: tools/convert.md
+  - Settings:
+      - Settings: settings/index.md
+      - Voice and speech: settings/voice.md
+      - Agents: tools/agents.md
+      - MCP servers: settings/mcp-servers.md
+      - Web access: settings/web-search.md
+      - Backup and restore: settings/backup.md
+  - Privacy: privacy.md
+  - Troubleshooting: troubleshooting.md
+  - Support: support.md
+  - Legal:
+      - Privacy policy: legal/privacy-policy.md
+      - Terms of use: legal/terms.md
+      - License: legal/license.md

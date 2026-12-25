@@ -1,0 +1,50 @@
+Cryptocurrency marks in Convert's currency picker
+=================================================
+
+Convert draws the currencies it lists that have no flag as small vector
+icons (lib/features/convert/currency_marks.dart). Three follow an official
+mark, traced as paths from the logo's geometry; none is a copy of a logo
+file.
+
+Bitcoin (BTC)  : the Bitcoin logo, an orange disc with a white tilted B.
+                 Public domain.
+                 https://en.bitcoin.it/wiki/Promotional_graphics
+
+Bitcoin Cash (BCH): the Bitcoin Cash logo, a green disc with the same
+                 tilted B. Released under CC0 1.0 (public domain
+                 dedication).
+                 https://commons.wikimedia.org/wiki/File:Bitcoin_Cash.png
+
+Litecoin (LTC) : the Litecoin logo, a blue disc with a white barred L.
+                 Copyright (c) the Litecoin Foundation, released under
+                 the MIT license (see below).
+                 https://commons.wikimedia.org/wiki/File:Litecoin_Logo.jpg
+
+The regional marks of XOF, XAF, XCD, XPF and XCG (a sunrise, a globe, a
+sun over the sea, the Southern Cross, an arc of islands) are original
+artwork by asingingbird, not any issuer's emblem.
+
+The marks are descriptive, to tell one currency from another. Buddy is not
+affiliated with or endorsed by Bitcoin, Bitcoin Cash or Litecoin.
+
+MIT License (Litecoin logo)
+---------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,18 @@
+PicoDet document layout (CDLA)
+==============================
+
+Original model : PicoDet layout analysis, by the PaddlePaddle Authors
+                 https://github.com/PaddlePaddle/PaddleDetection
+                 https://github.com/PaddlePaddle/PaddleOCR
+License        : Apache License, Version 2.0 (see LICENSE)
+
+Redistributed  : layout_cdla.onnx — the ONNX export Buddy ships as an
+                 application asset, mirrored byte-identically.
+
+Changes: none by this mirror. No retraining or fine-tuning.
+
+Provenance note: this file has been bundled in the Buddy repository since
+commit d74c914. The exact upstream export URL was not recorded at the time, so
+the mirror publishes the committed asset itself, pinned by size and SHA-256 in
+tool/model_mirror/sources.json. The model is the PaddleDetection PicoDet layout
+detector trained on CDLA.

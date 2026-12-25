@@ -1,0 +1,8 @@
+#include "../../Flutter/Flutter-Release.xcconfig"
+#include "Warnings.xcconfig"
+
+// Keep release packaging aligned with the arm64-only ONNX Runtime artifact.
+ARCHS = arm64
+
+// Developer ID distribution requires the hardened runtime for notarization.
+ENABLE_HARDENED_RUNTIME = YES

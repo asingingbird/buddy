@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "provider": "gemini",
+  "feature": "llm",
+  "provenance": "documented-not-recorded",
+  "timing": "illustrative-not-observed-microseconds",
+  "sources": [
+    "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/thought-signatures",
+    "https://ai.google.dev/api/generate-content#method:-models.streamgeneratecontent"
+  ],
+  "notes": "Parallel weather example: signature on the FIRST call only; assembled in streamGenerateContent envelope. Both parallel results must occupy one next content. Not a recorded SSE exchange.",
+  "scenario": {
+    "model": "gemini-3-pro-preview",
+    "tools": [
+      "get_weather"
+    ],
+    "attachment": true
+  },
+  "entries": [
+    {
+      "kind": "sse",
+      "exchange": 0,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "location": "<text>"
+                    }
+                  },
+                  "thoughtSignature": "<SIGNATURE_A>"
+                },
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "location": "<text>"
+                    }
+                  }
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 12,
+          "candidatesTokenCount": 6
+        }
+      }
+    },
+    {
+      "kind": "sse",
+      "exchange": 1,
+      "event": null,
+      "gap_us": 1000,
+      "data": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "<text>"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 20,
+          "candidatesTokenCount": 4
+        }
+      }
+    }
+  ]
+}

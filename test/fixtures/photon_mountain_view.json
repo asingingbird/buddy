@@ -1,0 +1,165 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1544956,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "city",
+    "name": "Mountain View",
+    "county": "Santa Clara",
+    "state": "California",
+    "country": "United States",
+    "countrycode": "US",
+    "extent": [
+     -122.1175575,
+     37.4710658,
+     -122.0449574,
+     37.3542156
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.0832101,
+     37.3893889
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 111043,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Mountain View",
+    "county": "Stone",
+    "state": "Arkansas",
+    "country": "United States",
+    "postcode": "72560",
+    "countrycode": "US",
+    "extent": [
+     -92.1576134,
+     35.8913929,
+     -92.0601624,
+     35.8353541
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -92.1176521,
+     35.8684075
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 33177831,
+    "osm_key": "boundary",
+    "osm_value": "census",
+    "type": "other",
+    "name": "Mountain View",
+    "city": "Martinez",
+    "county": "Contra Costa",
+    "state": "California",
+    "country": "United States",
+    "countrycode": "US",
+    "extent": [
+     -122.124911,
+     38.0128981,
+     -122.1107668,
+     38.005824
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.1164468,
+     38.009361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 150954633,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Mountain View",
+    "county": "Contra Costa",
+    "state": "California",
+    "country": "United States",
+    "postcode": "94553",
+    "countrycode": "US"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.1174648,
+     38.0088105
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 51970936,
+    "osm_key": "place",
+    "osm_value": "hamlet",
+    "type": "district",
+    "name": "Mountain View",
+    "county": "Cardston",
+    "state": "Alberta",
+    "country": "Canada",
+    "postcode": "T0K 1N0",
+    "countrycode": "CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -113.6,
+     49.133333
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1782359,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Mountain View",
+    "county": "Jefferson",
+    "state": "Colorado",
+    "country": "United States",
+    "countrycode": "US",
+    "extent": [
+     -105.0602176,
+     39.7765957,
+     -105.0532462,
+     39.7729488
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0566851,
+     39.7747531
+    ]
+   }
+  }
+ ]
+}

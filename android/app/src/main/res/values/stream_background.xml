@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_background_channel">Finishing replies and pictures</string>
+    <string name="stream_background_channel_description">Lets Buddy finish replies and pictures while it is in the background.</string>
+    <string name="stream_background_title">Buddy is still working</string>
+    <plurals name="stream_background_replies">
+        <item quantity="one">Finishing %d reply or picture. Tap to return to Buddy.</item>
+        <item quantity="other">Finishing %d replies or pictures. Tap to return to Buddy.</item>
+    </plurals>
+</resources>

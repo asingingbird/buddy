@@ -1,0 +1,23 @@
+PP-OCRv6 small, with the PP-OCRv5 Korean recognizer
+===================================================
+
+Original models: PP-OCRv6 small (detection, recognition) and
+                 korean_PP-OCRv5_mobile_rec, by the PaddlePaddle Authors
+                 (PaddleOCR)
+                 https://github.com/PaddlePaddle/PaddleOCR
+License        : Apache License, Version 2.0 (see LICENSE)
+
+Redistributed  : Official PaddlePaddle ONNX exports
+                 https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx
+                 https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx
+                 https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx
+                 ppocrv6_det.onnx, ppocrv6_rec.onnx, korean_rec.onnx
+Dictionaries   : ppocrv6_dict.txt distributed by GreatV/oar-ocr v0.7.0
+                 https://github.com/GreatV/oar-ocr/releases/tag/v0.7.0
+                 korean_dict.txt is PaddleOCR's
+                 ppocr/utils/dict/ppocrv5_korean_dict.txt at commit 0a8a6354,
+                 the same list as the Korean model's inference.yml
+
+Changes: none by this mirror. Downloaded on demand, not bundled as application
+assets. sources.json pins the exact source revisions, sizes and SHA-256 hashes.
+No retraining.

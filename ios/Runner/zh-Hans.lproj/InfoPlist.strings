@@ -1,0 +1,6 @@
+/* App-provided permission descriptions; system buttons are localized by iOS. */
+"NSLocalNetworkUsageDescription" = "Buddy 会连接你配置的本地 AI 服务器和代理，例如 Ollama、LM Studio 或其他设备上的代理。";
+"NSCameraUsageDescription" = "Buddy 使用相机拍摄聊天和画图附件、进行 OCR 及翻译图片。";
+"NSMicrophoneUsageDescription" = "Buddy 使用麦克风进行听写、语音对话和口语练习。";
+"NSPhotoLibraryAddUsageDescription" = "Buddy 将生成的图片保存到你的照片图库。";
+"NSPhotoLibraryUsageDescription" = "Buddy 将生成的图片保存到你的照片图库。";

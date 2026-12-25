@@ -1,0 +1,5 @@
+# Only declares the tag, so the runner does not warn about it. Do not add a
+# skip: or exclude_tags: here --- either one also swallows the explicit opt-in
+# run, so mirror_live_test.dart gates itself instead.
+tags:
+  live:

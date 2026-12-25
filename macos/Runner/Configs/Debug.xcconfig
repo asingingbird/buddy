@@ -1,0 +1,6 @@
+#include "../../Flutter/Flutter-Debug.xcconfig"
+#include "Warnings.xcconfig"
+
+// ONNX Runtime 1.27 publishes macOS arm64 only. Requesting a universal build
+// makes the dart_onnx native-assets hook ask for a nonexistent macos-x64 asset.
+ARCHS = arm64

@@ -1,0 +1,556 @@
+name: Release
+
+# Builds every supported platform in RELEASE mode and uploads the artifacts.
+#
+# Two ways in:
+#   * push a `v*` tag  — the version gate asserts the tag matches pubspec.yaml,
+#     and the artifacts are the candidate for that version.
+#   * run it manually  — for a dry run against any branch, no tag required.
+#
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      build-number:
+        description: "Build number override (defaults to the pubspec value)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Resolves the version once so every matrix leg stamps an identical
+  # build-name/build-number. Doing this per-platform would let a tag pushed
+  # near midnight, or a re-run, produce artifacts that disagree.
+  version:
+    name: Resolve & gate version
+    runs-on: ubuntu-latest
+    outputs:
+      build-name: ${{ steps.resolve.outputs.build-name }}
+      build-number: ${{ steps.resolve.outputs.build-number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # The gate below is `dart run`, which needs a resolved package config
+      # even though the script itself only imports dart: libraries.
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Resolve version from pubspec + tag
+        id: resolve
+        env:
+          BUILD_NUMBER_OVERRIDE: ${{ inputs.build-number }}
+        run: |
+          set -euo pipefail
+          raw="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -1)"
+          build_name="${raw%%+*}"
+          build_number="${raw##*+}"
+
+          # A tag is authoritative for the build NAME: the gate below fails the
+          # run if it disagrees with pubspec, so they are equal by this point.
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            build_name="${GITHUB_REF_NAME#v}"
+          fi
+
+          override="$BUILD_NUMBER_OVERRIDE"
+          if [ -n "$override" ]; then
+            if [[ ! "$override" =~ ^[0-9]+$ ]]; then
+              echo "error: build-number must be an integer" >&2
+              exit 1
+            fi
+            build_number="$override"
+          fi
+
+          echo "build-name=$build_name" >> "$GITHUB_OUTPUT"
+          echo "build-number=$build_number" >> "$GITHUB_OUTPUT"
+          echo "Building $build_name+$build_number"
+
+      - name: Release-metadata gate
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            dart run tool/check_release_metadata.dart --release \
+              --expect-version "${GITHUB_REF_NAME}"
+          else
+            dart run tool/check_release_metadata.dart --release
+          fi
+
+  # Same gates as CI, re-run here so a tag can be built without assuming the
+  # commit already went through a PR (hotfix branches often don't).
+  verify:
+    name: Analyze, test & secret-boundary gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Before `dart run`: in a fresh checkout it resolves packages itself
+      # with a plain pub get, which rewrites a stale lock instead of failing.
+      - run: flutter pub get --enforce-lockfile
+      - name: Shared verification gates (format, generation, metadata, boundary, analyze, dart_onnx)
+        run: dart run tool/verify.dart
+      - name: Test
+        run: flutter test
+      - name: Test the zone cases where clocks change
+        # As CI's step: the runners keep UTC, where no day is 23 hours long,
+        # so the cases that need a spring-forward skip there, saying so. Run
+        # those files again in a zone that has one, with Call's check that
+        # the local time never goes out.
+        env:
+          TZ: America/New_York
+        run: >-
+          flutter test test/fx_history_utc_date_test.dart
+          test/weather_panel_l10n_test.dart test/call_free_talk_test.dart
+
+  build:
+    name: Build ${{ matrix.target }} (release)
+    needs: [version, verify]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: android-aab
+            artifact: buddy-android-aab
+            path: build/app/outputs/bundle/release/app-release.aab
+          # A directory, not a file: --split-per-abi emits one APK per ABI
+          # (app-arm64-v8a-release.apk etc.) and never a plain app-release.apk.
+          - os: ubuntu-latest
+            target: android-apk
+            artifact: buddy-android-apk
+            path: build/app/outputs/flutter-apk
+          # Pinned, not ubuntu-latest: the .deb requires the glibc of the
+          # release it was built on, so moving the runner would silently drop
+          # every user still on Ubuntu 24.04 / Debian 13.
+          - os: ubuntu-24.04
+            target: linux
+            artifact: buddy-linux-x64
+            path: build/linux/x64/release/bundle
+          - os: macos-latest
+            target: macos
+            artifact: buddy-macos
+            path: build/macos/Build/Products/Release
+          - os: macos-latest
+            target: ios
+            artifact: buddy-ios-unsigned
+            path: build/ios/iphoneos
+          - os: windows-latest
+            target: windows
+            artifact: buddy-windows-x64
+            path: build/windows/x64/runner/Release
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Linux plugins' pkg-config needs: audioplayers_linux wants
+      # gstreamer-1.0, -app-1.0 and -audio-1.0; flutter_secure_storage_linux
+      # wants libsecret-1. CMake stops at the first one missing.
+      - name: Install Linux desktop build deps
+        if: startsWith(matrix.target, 'linux')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgtk-3-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev
+
+      # The Linux runner's own native tests, as CI runs them (incoming file
+      # forwarding and its inbox): gio comes with libgtk-3-dev above.
+      - name: Linux runner tests
+        if: matrix.target == 'linux'
+        run: |
+          command -v dbus-run-session > /dev/null || sudo apt-get install -y dbus-daemon
+          bash tool/platform/check_linux_forwarded_paths.sh
+
+      # Every ABI's native libraries, plus Gradle's caches, fill the hosted
+      # runner's disk ("No space left on device" in CI's Android build).
+      # Remove preinstalled toolchains this build never uses; the Android SDK
+      # stays.
+      - name: Free disk space (Android)
+        if: startsWith(matrix.target, 'android')
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          if command -v docker > /dev/null; then sudo docker image prune --all --force > /dev/null; fi
+          df -h /
+
+      - name: Set up Java (Android)
+        if: startsWith(matrix.target, 'android')
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+      - name: Generate code (drift, etc.)
+        run: dart run build_runner build
+      - run: flutter gen-l10n
+
+      - name: Configure Android release signing
+        if: startsWith(matrix.target, 'android') && github.ref_type == 'tag'
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          BUDDY_ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUDDY_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          BUDDY_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$BUDDY_ANDROID_STORE_PASSWORD"
+          test -n "$BUDDY_ANDROID_KEY_ALIAS"
+          test -n "$BUDDY_ANDROID_KEY_PASSWORD"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/buddy-upload.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/buddy-upload.jks" \
+            "$BUDDY_ANDROID_STORE_PASSWORD" \
+            "$BUDDY_ANDROID_KEY_ALIAS" \
+            "$BUDDY_ANDROID_KEY_PASSWORD" > android/key.properties
+
+      # DIST_CHANNEL names where each build is distributed
+      # (lib/core/dist_channel.dart): About's Check for updates asks only that
+      # source (Apple's lookup, or the website's latest.json for the
+      # downloads) or opens its store (Google Play). The Linux binary ships as
+      # both the .deb and the .flatpak bundle, so it is built as deb and
+      # tells the bundle apart at run time; Flathub builds with its own
+      # flathub define. macOS is the .dmg until a Mac App Store build exists
+      # (docs/RELEASE.md §4.1).
+      - name: Build Android App Bundle
+        if: matrix.target == 'android-aab' && github.ref_type == 'tag'
+        run: >-
+          flutter build appbundle --release
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=play
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      - name: Build Android APKs (split per ABI)
+        if: matrix.target == 'android-apk' && github.ref_type == 'tag'
+        run: >-
+          flutter build apk --release --split-per-abi
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=apk
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      # One APK per ABI, each named for its ABI: the website's latest.json
+      # lists them by that name (tool/release/latest_json.py), and an .apk
+      # build's Check for updates offers them to choose from, the one best
+      # for the device marked (lib/core/apk_abi.dart). A missing one would
+      # leave that kind of processor without its APK.
+      - name: Check the per-ABI APKs
+        if: matrix.target == 'android-apk' && github.ref_type == 'tag'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            test -f "build/app/outputs/flutter-apk/app-$abi-release.apk"
+          done
+
+      # Kotlin unit tests (android/app/src/test), as CI runs them: the only
+      # tests of Android's incoming-file code. The Gradle wrapper is not
+      # committed; the APK build above generates it.
+      - name: Android unit tests
+        if: matrix.target == 'android-apk' && github.ref_type == 'tag'
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Build Linux
+        if: matrix.target == 'linux'
+        run: >-
+          flutter build linux --release
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=deb
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      # The committed project's Release config signs with an "Apple
+      # Development" identity and the team a local, untracked
+      # apple-signing.xcconfig names, for `make run-macos` builds. A hosted
+      # runner has neither in its keychain,
+      # so an unmodified `flutter build macos --release` fails resolving a
+      # signing identity. These FLUTTER_XCODE_* vars are read by flutter_tools
+      # (environmentVariablesAsXcodeBuildSettings) and passed straight to the
+      # underlying `xcodebuild` as build-setting overrides for this step only:
+      # an explicit, ad-hoc/unsigned CI build, never touching the tracked
+      # pbxproj. Real Developer ID signing happens later, per docs/RELEASE.md §5.3.
+      - name: Build macOS (ad-hoc/unsigned)
+        if: matrix.target == 'macos'
+        env:
+          FLUTTER_XCODE_CODE_SIGN_STYLE: Manual
+          FLUTTER_XCODE_CODE_SIGN_IDENTITY: "-"
+          FLUTTER_XCODE_CODE_SIGNING_REQUIRED: "NO"
+          FLUTTER_XCODE_CODE_SIGNING_ALLOWED: "NO"
+          FLUTTER_XCODE_DEVELOPMENT_TEAM: ""
+        run: >-
+          flutter build macos --release
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=dmg
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      # --no-codesign so the matrix stays runnable without an Apple identity;
+      # signing + notarization are the credentialed steps in RELEASE.md §5.
+      - name: Build iOS (unsigned)
+        if: matrix.target == 'ios'
+        run: >-
+          flutter build ios --release --no-codesign
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=appstore
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      # Confirms PrivacyInfo.xcprivacy actually landed inside the bundle these
+      # steps just built, at the exact path Apple's tooling reads it from —
+      # static wiring is already covered by the `verify` job's `flutter test`
+      # (test/tool/privacy_manifest_test.dart). See tool/verify_privacy_manifest.dart.
+      - name: Verify privacy manifest in built bundle
+        if: matrix.target == 'macos' || matrix.target == 'ios'
+        run: >-
+          dart run tool/verify_privacy_manifest.dart --no-build
+          ${{ matrix.target == 'macos' && '--macos' || '--ios' }}
+
+      # `flutter build` calls `pod install` internally, which freely re-resolves
+      # and rewrites Podfile.lock whenever it's missing or stale relative to
+      # Podfile. Podfile.lock is committed (not gitignored — see .gitignore)
+      # specifically so this build reproduces the pod versions a reviewed PR
+      # built against; if CocoaPods just rewrote it, someone changed
+      # ios/Podfile or macos/Podfile without regenerating and committing the
+      # matching lock, and every future build would silently re-resolve too.
+      - name: Check Podfile.lock matches Podfile (no drift)
+        if: matrix.target == 'macos' || matrix.target == 'ios'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=${{ matrix.target == 'macos' && 'macos' || 'ios' }}
+          if ! git diff --exit-code -- "$dir/Podfile.lock"; then
+            echo "::error::$dir/Podfile.lock changed during this build — commit the" \
+                 "regenerated lockfile alongside your $dir/Podfile edit."
+            exit 1
+          fi
+
+      - name: Build Windows
+        if: matrix.target == 'windows'
+        run: >-
+          flutter build windows --release
+          --obfuscate --split-debug-info=build/symbols/${{ matrix.target }}
+          --dart-define=DIST_CHANNEL=windows
+          --build-name=${{ needs.version.outputs.build-name }}
+          --build-number=${{ needs.version.outputs.build-number }}
+
+      # dpkg-shlibdeps resolves every NEEDED library against installed packages,
+      # so the libraries the bundle links must be present on the runner. Must run
+      # on the same Ubuntu release the bundle targets (24.04, glibc 2.39).
+      - name: Check Linux glibc ceiling
+        if: matrix.target == 'linux'
+        run: bash linux/packaging/check_glibc.sh build/linux/x64/release/bundle
+
+      - name: Package .deb
+        if: matrix.target == 'linux'
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y dpkg-dev patchelf libsecret-1-0 \
+            libgstreamer1.0-0 libgstreamer-plugins-base1.0-0 libpulse0 \
+            libvulkan1 libgbm1 libepoxy0 libgomp1
+          linux/packaging/build_deb.sh "${{ needs.version.outputs.build-name }}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.target == 'linux'
+        with:
+          name: buddy-linux-deb-${{ needs.version.outputs.build-name }}
+          path: build/linux/deb/*.deb
+          if-no-files-found: error
+          retention-days: 30
+
+      # Repackages the same release bundle on the GNOME 50 runtime (glibc
+      # 2.42), which is what lets it run on distributions the .deb cannot.
+      - name: Package Flatpak
+        if: matrix.target == 'linux'
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y flatpak flatpak-builder patchelf appstream
+          # The manifest lint below doesn't read the metainfo; Flathub's own
+          # lint runs this AppStream validator on it.
+          appstreamcli validate --no-net \
+            linux/packaging/flatpak/io.github.asingingbird.buddy.metainfo.xml
+          # Named for its version (io.github.asingingbird.buddy-<version>.flatpak): the
+          # install command an older Buddy shows for it names that file
+          # (lib/services/update/update_action.dart).
+          linux/packaging/build_flatpak.sh "${{ needs.version.outputs.build-name }}"
+          flatpak install --user --noninteractive flathub org.flatpak.Builder
+          flatpak run --filesystem="$PWD":ro --command=flatpak-builder-lint \
+            org.flatpak.Builder manifest linux/packaging/flatpak/io.github.asingingbird.buddy.yml
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.target == 'linux'
+        with:
+          name: buddy-linux-flatpak-${{ needs.version.outputs.build-name }}
+          path: build/linux/flatpak/io.github.asingingbird.buddy-${{ needs.version.outputs.build-name }}.flatpak
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Verify build output exists
+        if: github.ref_type == 'tag' || !startsWith(matrix.target, 'android')
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -e "${{ matrix.path }}" ]; then
+            echo "::error::expected artifact ${{ matrix.path }} was not produced"
+            exit 1
+          fi
+          du -sh "${{ matrix.path }}"
+
+      # The Dart symbols --split-debug-info wrote, needed to decode an
+      # obfuscated stack trace (`flutter symbolize`). Kept as a workflow
+      # artifact only, never attached to the public release.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag' || !startsWith(matrix.target, 'android')
+        with:
+          name: buddy-symbols-${{ matrix.target }}-${{ needs.version.outputs.build-name }}
+          path: build/symbols/${{ matrix.target }}
+          if-no-files-found: error
+          retention-days: 90
+
+      # actions/upload-artifact zips a raw directory and drops Unix file
+      # modes and symlinks in the process (chiefly the executable bit on the
+      # Mach-O binaries inside Buddy.app/Runner.app, and Frameworks
+      # symlinks) — see actions/upload-artifact#38, #93, #508. `tar` preserves
+      # both, so Apple and Linux bundles are archived before upload. These
+      # preserve CI build outputs; signed Apple releases use the Xcode export.
+      - name: Archive bundle (preserve Unix file modes)
+        if: matrix.target == 'macos' || matrix.target == 'ios' || matrix.target == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release-archive"
+          tar -cf "$RUNNER_TEMP/release-archive/${{ matrix.target }}.tar" -C "${{ matrix.path }}" .
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag' || !startsWith(matrix.target, 'android')
+        with:
+          name: ${{ matrix.artifact }}-${{ needs.version.outputs.build-name }}
+          path: >-
+            ${{ (matrix.target == 'macos' || matrix.target == 'ios' || matrix.target == 'linux')
+                && format('{0}/release-archive/{1}.tar', runner.temp, matrix.target)
+                || matrix.path }}
+          if-no-files-found: error
+          retention-days: 30
+
+  # Signs the .deb into a flat apt repository and attaches it, with the
+  # .flatpak, to a DRAFT GitHub Release, so nothing reaches users until a
+  # maintainer publishes the draft. Publishing it triggers the Docs workflow,
+  # which serves the repository at <site>/apt (docs/RELEASE.md §6.2-§6.3).
+  # The loose .deb on this draft is for testers (§7) and stays off the public
+  # release in asingingbird/buddy: users get the .deb only through apt, which is
+  # how its Check for updates says to update (§8; owner, 2026-11-30,
+  # SET-57.14 A). Tags only: a dry run has no version to publish.
+  linux-publish:
+    name: Linux packages (apt + Flatpak)
+    needs: [version, build]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: buddy-linux-deb-${{ needs.version.outputs.build-name }}
+          path: dist/deb
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: buddy-linux-flatpak-${{ needs.version.outputs.build-name }}
+          path: dist/flatpak
+
+      - name: Build and sign the repository
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+          APT_REPO_URL: ${{ vars.APT_REPO_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$APT_SIGNING_KEY" || { echo "::error::APT_SIGNING_KEY secret is not set"; exit 1; }
+          test -n "$APT_REPO_URL" || { echo "::error::APT_REPO_URL variable is not set"; exit 1; }
+          linux/packaging/build_apt_repo.sh dist/apt dist/deb/*.deb
+          tar -czf "dist/buddy-apt-repo-${{ needs.version.outputs.build-name }}.tar.gz" -C dist/apt .
+
+      # Recheck release metadata immediately before any draft/upload.
+      - name: Recheck release metadata before publishing
+        run: dart run tool/check_release_metadata.dart --release --expect-version "${GITHUB_REF_NAME}"
+
+      - name: Attach to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          gh release view "$tag" >/dev/null 2>&1 ||
+            gh release create "$tag" --draft --title "Buddy ${{ needs.version.outputs.build-name }}" --notes ""
+          gh release upload "$tag" --clobber \
+            dist/deb/*.deb \
+            dist/flatpak/io.github.asingingbird.buddy-${{ needs.version.outputs.build-name }}.flatpak \
+            dist/apt/buddy-archive-keyring.gpg \
+            "dist/buddy-apt-repo-${{ needs.version.outputs.build-name }}.tar.gz"
+
+  # One place to read "did the candidate build?" without opening six legs,
+  # and the handoff point into the manual signing steps in docs/RELEASE.md.
+  summary:
+    name: Release candidate summary
+    needs: [version, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write summary
+        run: |
+          set -euo pipefail
+          {
+            echo "## Buddy ${{ needs.version.outputs.build-name }}+${{ needs.version.outputs.build-number }}"
+            echo
+            echo "| field | value |"
+            echo "| --- | --- |"
+            echo "| commit | \`${GITHUB_SHA}\` |"
+            echo "| ref | \`${GITHUB_REF}\` |"
+            echo "| build result | ${{ needs.build.result }} |"
+            echo
+            echo "Tagged Android artifacts are upload-key signed. Apple and"
+            echo "desktop artifacts still require the steps in docs/RELEASE.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if any platform failed
+        if: needs.build.result != 'success'
+        run: |
+          echo "::error::release build did not succeed on every platform"
+          exit 1

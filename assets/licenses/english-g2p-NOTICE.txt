@@ -1,0 +1,19 @@
+Buddy's on-device English pronunciation (lib/services/speech/english_g2p/)
+adapts Apache-2.0 source code from these projects:
+
+- Misaki 0.9.4, a G2P engine for Kokoro models, by hexgrad
+  https://github.com/hexgrad/misaki
+  (revision fba1236595f2d2bf21d414ba6e57d25256afada3)
+- Kokoro 0.9.4 `kokoro/pipeline.py`, by hexgrad
+  https://github.com/hexgrad/kokoro
+  (revision dfb907a02bba8152ca444717ca5d78747ccb4bec)
+- misakid 0.1.0, a Dart port of Misaki, by ProjectKokage
+  https://github.com/ProjectKokage/misakid
+
+Modifications: the rules read one merged lexicon from the downloaded Kokoro
+voice pack instead of embedded tables, use Buddy's tokenizer and tag
+heuristics instead of a part-of-speech tagger, and add Buddy's handling of
+words no rule can pronounce. Each adapted file names its source and lists its
+modifications. No upstream file or data is bundled.
+
+Licensed under the Apache License, Version 2.0, reproduced below.

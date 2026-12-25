@@ -1,0 +1,17 @@
+SenseVoiceSmall
+===============
+
+Original model : SenseVoiceSmall, by FunAudioLLM / FunASR (Alibaba)
+                 https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+                 https://github.com/FunAudioLLM/SenseVoice
+License        : FunASR Model License v1.1 (see LICENSE)
+
+Redistributed  : int8 ONNX export packaged by sherpa-onnx, k2-fsa
+                 sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17
+                 https://github.com/k2-fsa/sherpa-onnx
+
+Changes: none by this mirror. The archive is a byte-identical copy of the
+published sherpa-onnx release asset, which is itself an ONNX export and int8
+quantization of the released SenseVoiceSmall weights. No retraining.
+
+The model name SenseVoice is retained, as the upstream project asks.

@@ -1,0 +1,217 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze & secret-boundary gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Before `dart run`: in a fresh checkout it resolves packages itself
+      # with a plain pub get, which rewrites a stale lock instead of failing.
+      - run: flutter pub get --enforce-lockfile
+      - name: Shared verification gates (format, generation, metadata, boundary, analyze, dart_onnx)
+        run: dart run tool/verify.dart
+
+  # The suite split by file into jobs that run side by side. Job i of n takes
+  # every nth test file in sorted order, starting at the ith, so together they
+  # run every file once; the matrix below is the only place that sets n. Not
+  # `flutter test --total-shards`: that splits the cases inside each file, so
+  # every shard would still load all of the files.
+  test:
+    name: Test (${{ matrix.shard }} of ${{ strategy.job-total }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Generate code (drift, etc.)
+        run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter gen-l10n
+      - name: Test
+        # A command substitution, not a process substitution, so pipefail sees
+        # a failing find or awk; an empty list would run the whole suite.
+        run: |
+          set -euo pipefail
+          list="$(find test -name '*_test.dart' | LC_ALL=C sort |
+            awk -v shard=${{ strategy.job-index }} -v total=${{ strategy.job-total }} \
+              '(NR - 1) % total == shard')"
+          if [ -z "$list" ]; then
+            echo "error: this job selected no test files" >&2
+            exit 1
+          fi
+          mapfile -t files <<< "$list"
+          echo "Running ${#files[@]} test files"
+          flutter test "${files[@]}"
+      - name: Test the zone cases where clocks change
+        # The runners keep UTC, where no day is 23 hours long: the cases that
+        # need a spring-forward skip there, saying so. The first job runs
+        # those files again in a zone that has one, and Call's check that
+        # the local time never goes out, which in UTC can't tell the two.
+        if: strategy.job-index == 0
+        env:
+          TZ: America/New_York
+        run: >-
+          flutter test test/fx_history_utc_date_test.dart
+          test/weather_panel_l10n_test.dart test/call_free_talk_test.dart
+
+  # Release mode on purpose, except Android: a public release build must be
+  # signed and CI forks must never receive the upload keystore. The signed AAB
+  # is built by release.yml on tags. Other targets catch release-only failures
+  # here without credentials. Debug builds run the Dart VM from a
+  # kernel snapshot and never invoke the AOT compiler or the tree-shaker, so a
+  # whole class of ship-blocking failures (AOT compile errors, const-eval
+  # differences, an icon tree-shake rejecting a non-const IconData, missing
+  # release-only assets) is invisible until release day. Catching those on the
+  # PR is worth the slower matrix.
+  build:
+    name: Build ${{ matrix.target }} (release)
+    needs: [analyze, test]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS has no `--no-codesign` flag (unlike `flutter build ios`), and
+          # the committed project's Release config signs with an "Apple
+          # Development" identity and the team a local, untracked
+          # apple-signing.xcconfig names, for `make run-macos` builds —
+          # neither is present on a hosted runner. These FLUTTER_XCODE_* vars are read by flutter_tools
+          # (environmentVariablesAsXcodeBuildSettings) and passed straight to
+          # `xcodebuild` as build-setting overrides for this command only: an
+          # explicit, ad-hoc/unsigned CI build that never touches the tracked
+          # pbxproj.
+          - os: macos-latest
+            target: macOS
+            build: >-
+              FLUTTER_XCODE_CODE_SIGN_STYLE=Manual
+              FLUTTER_XCODE_CODE_SIGN_IDENTITY=-
+              FLUTTER_XCODE_CODE_SIGNING_REQUIRED=NO
+              FLUTTER_XCODE_CODE_SIGNING_ALLOWED=NO
+              FLUTTER_XCODE_DEVELOPMENT_TEAM=
+              flutter build macos --release
+          - os: macos-latest
+            target: iOS
+            build: flutter build ios --release --no-codesign
+          - os: ubuntu-latest
+            target: Linux
+            build: flutter build linux --release
+          - os: ubuntu-latest
+            target: Android
+            build: flutter build apk --debug
+          - os: windows-latest
+            target: Windows
+            build: flutter build windows --release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Linux plugins' pkg-config needs: audioplayers_linux wants
+      # gstreamer-1.0, -app-1.0 and -audio-1.0; flutter_secure_storage_linux
+      # wants libsecret-1. CMake stops at the first one missing.
+      - name: Install Linux desktop build deps
+        if: matrix.target == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgtk-3-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev
+
+      # The Linux runner's own native tests (incoming file forwarding and its
+      # inbox), which no Dart test builds: gio comes with libgtk-3-dev above.
+      - name: Linux runner tests
+        if: matrix.target == 'Linux'
+        run: |
+          command -v dbus-run-session > /dev/null || sudo apt-get install -y dbus-daemon
+          bash tool/platform/check_linux_forwarded_paths.sh
+
+      # A debug APK with every ABI's native libraries, plus Gradle's caches,
+      # fills the hosted runner's disk ("No space left on device" while
+      # copying flutter_assets). Remove preinstalled toolchains this build
+      # never uses; the Android SDK stays.
+      - name: Free disk space (Android)
+        if: matrix.target == 'Android'
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          if command -v docker > /dev/null; then sudo docker image prune --all --force > /dev/null; fi
+          df -h /
+
+      - name: Set up Java (Android)
+        if: matrix.target == 'Android'
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+      - name: Generate code (drift, etc.)
+        run: dart run build_runner build
+      - run: flutter gen-l10n
+
+      - name: Build ${{ matrix.target }}
+        run: ${{ matrix.build }}
+
+      # Kotlin unit tests (android/app/src/test). The Gradle wrapper is not
+      # committed; the `flutter build apk` step above generates it.
+      - name: Android unit tests
+        if: matrix.target == 'Android'
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest
+
+      # Static wiring (test/tool/privacy_manifest_test.dart) already runs in
+      # the `test` jobs; this proves the manifest actually lands inside the
+      # REAL bundle these `matrix.build` steps just produced, at the exact
+      # path Apple's tooling reads it from — see tool/verify_privacy_manifest.dart.
+      - name: Verify privacy manifest in built bundle
+        if: matrix.target == 'macOS' || matrix.target == 'iOS'
+        run: >-
+          dart run tool/verify_privacy_manifest.dart --no-build
+          ${{ matrix.target == 'macOS' && '--macos' || '--ios' }}
+
+      # `flutter build` calls `pod install` internally, which re-resolves and
+      # rewrites Podfile.lock whenever it's stale relative to Podfile.
+      # Podfile.lock is committed (see .gitignore) so this build reproduces
+      # the pod versions a reviewed PR built against; if it just got
+      # rewritten, someone changed the Podfile without committing the
+      # regenerated lock.
+      - name: Check Podfile.lock matches Podfile (no drift)
+        if: matrix.target == 'macOS' || matrix.target == 'iOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=${{ matrix.target == 'macOS' && 'macos' || 'ios' }}
+          if ! git diff --exit-code -- "$dir/Podfile.lock"; then
+            echo "::error::$dir/Podfile.lock changed during this build — commit the" \
+                 "regenerated lockfile alongside your $dir/Podfile edit."
+            exit 1
+          fi

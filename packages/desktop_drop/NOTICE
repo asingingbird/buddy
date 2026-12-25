@@ -1,0 +1,21 @@
+desktop_drop 0.8.4, copyright Mixin Network and contributors, Apache-2.0.
+Source: https://pub.dev/packages/desktop_drop/versions/0.8.4
+Upstream: https://github.com/MixinNetwork/flutter-plugins/tree/main/packages/desktop_drop
+
+Buddy vendors the compatible production sources unchanged except:
+- Removes pub workspace resolution for the local path dependency.
+- Windows Drop reads Unicode paths using a queried character count and a
+  dynamically sized string, rather than MAX_PATH and a byte count.
+- Adds the portable drop_path.h reader and its native regression test.
+- Windows no longer writes each dropped path to stdout, and the Dart and
+  macOS drop-error messages print only in debug builds.
+- Removes the Android implementation, whose listener on the activity's
+  content view accepted every drag: Buddy offers drops only on macOS,
+  Windows, Linux and web, and Android keeps its pickers.
+- A Linux drop whose FileTransfer portal key is still resolving is announced
+  to targets first (DropPendingEvent, DropTarget.onDropPending), as GTK
+  sends the drag's leave before the drop; tests can replace the resolver.
+
+The original Apache-2.0 license is retained in LICENSE. The transitive dbus
+0.7.15 dependency is unmodified, MPL-2.0; its source notice is also registered
+on Buddy's Open-source licenses screen.

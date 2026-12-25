@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Microsoft Store package's manifest (docs/RELEASE.md §5.4), the only
+  Windows package for now (owner, 2026-11-27, PLAT-33.1 B). The Store signs
+  the package; nothing here is a secret.
+
+  tool/release/pack_msix.dart fills the values in double braces when it
+  packs the `msstore` build: the version from the release's build name, the
+  identity and publisher names from Partner Center, and the Store name, an
+  app name reserved there, which Partner Center refuses the package without
+  (docs/RELEASE.md §10). Leave them as they are here. The name in Start,
+  VisualElements' DisplayName, stays Buddy's own.
+
+  An MSIX runs no install script, and registry writes from inside a package
+  are virtualized, so windows/register_file_types.ps1 can't register its
+  file types: the package declares them below, and Windows adds and removes
+  them with the package.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 rescap">
+  <Identity
+    Name="{{IDENTITY_NAME}}"
+    Publisher="{{PUBLISHER}}"
+    Version="{{VERSION}}"
+    ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>{{DISPLAY_NAME}}</DisplayName>
+    <PublisherDisplayName>{{PUBLISHER_DISPLAY_NAME}}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Desktop"
+      MinVersion="10.0.17763.0"
+      MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="zh-cn" />
+  </Resources>
+  <Applications>
+    <Application
+      Id="Buddy"
+      Executable="buddy.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Buddy"
+        Description="Buddy"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Buddy's own kinds, as register_file_types.ps1's $types: a backup
+             (io.github.asingingbird.buddy.backup), and a share file holding an agent, a
+             skill or an MCP server (io.github.asingingbird.buddy.share). Each opens in
+             Buddy with its path, as "buddy.exe" "%1" does. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="buddybackup" Parameters="&quot;%1&quot;">
+            <uap:DisplayName>Buddy backup</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.bbk</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="buddyshare" Parameters="&quot;%1&quot;">
+            <uap:DisplayName>Buddy share file</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.bs</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+        <!-- Skills and agents in common formats, as register_file_types.ps1's
+             $openWith: Buddy joins their Open with list. A packaged app
+             can't make itself a type's default app; Windows leaves the
+             choice to the user (owner, 2026-11-10, PLAT-22.3: an extra
+             choice, never the default). -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="buddyopenwith" Parameters="&quot;%1&quot;">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.md</uap:FileType>
+              <uap:FileType>.markdown</uap:FileType>
+              <uap:FileType>.txt</uap:FileType>
+              <uap:FileType>.json</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <!-- A desktop (full trust) app: its network use isn't limited by
+         capabilities. The microphone is declared because a packaged app's
+         access to it goes through Windows' microphone privacy settings;
+         dictation, Call and speaking practice use it. -->
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>

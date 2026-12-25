@@ -1,0 +1,15 @@
+Package: buddy
+Version: @VERSION@
+Architecture: amd64
+Maintainer: asingingbird <https://github.com/asingingbird/buddy/issues>
+Installed-Size: @INSTALLED_SIZE@
+Depends: @DEPENDS@
+Section: utils
+Priority: optional
+Homepage: https://asingingbird.github.io/buddy/
+Description: Bring-your-own-key AI assistant
+ Buddy is a desktop AI assistant that talks directly to the model providers
+ you configure with your own API keys: chat, image generation, translation,
+ voice calls, OCR and more, plus optional on-device models.
+ .
+ Requires Ubuntu 24.04, Debian 13 or newer.

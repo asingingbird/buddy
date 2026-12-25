@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Buddy does not link any collected data to user identity and does not
+	perform tracking (no IDFA/ASIdentifierManager, no ad networks, no
+	analytics/attribution SDKs).
+
+	Buddy talks to cloud AI/speech/search/weather providers the user
+	explicitly configures (optionally with the user's own API key —
+	"bring your own key"), and sends only the content the user chooses to
+	send (chat text, images, microphone audio for the duration of a
+	request). That transfer is user-initiated to a third party the user
+	selected, is not tied to an account or persistent identifier Buddy
+	controls, and is not used by Buddy for tracking or advertising, so it
+	is intentionally not declared here as a first-party "collected data
+	type" under Apple's definition.
+
+	Required Reason APIs: Buddy's first-party Swift code (ios/Runner,
+	ios/RunnerTests — AppDelegate, SceneDelegate, HtmlPdf) calls none, but
+	the app reads the timestamps and sizes of files in its own container,
+	so it declares file timestamps with C617.1. Buddy's Dart code reads and
+	sets the times of its temporary files, attachments, Call's turn audio
+	and OCR models through Flutter's engine (whose own manifest gives the
+	SDK wrapper reason 0A2A.1: the app states its own), and two binaries
+	that ship no privacy manifest call stat and fstat on model files there:
+	the SherpaOnnxC framework (on-device speech, sherpa_onnx_ios) and ONNX
+	Runtime (OCR, the onnxruntime-c pod, linked statically into Runner).
+	Plugins that ship their own PrivacyInfo.xcprivacy declare their own use;
+	a new or updated native library is checked against Apple's list
+	(docs/RELEASE.md §3, preflight: plugin and dependency updates).
+	-->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

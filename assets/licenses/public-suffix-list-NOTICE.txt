@@ -1,0 +1,13 @@
+Public Suffix List — MPL-2.0
+Maintained by the Public Suffix List's volunteer contributors.
+
+Buddy includes the unmodified Public Suffix List as
+assets/security/public_suffix_list.dat, refreshed each release; the file's
+own VERSION and COMMIT lines name the copy. Buddy reads it to tell a server's
+own domain from a registry's or a hosting platform's suffix.
+Its covered source is available without charge at:
+https://publicsuffix.org/list/public_suffix_list.dat
+Upstream: https://github.com/publicsuffix/list
+
+Your rights to this covered source are governed by the Mozilla Public License,
+version 2.0, whose full text follows.

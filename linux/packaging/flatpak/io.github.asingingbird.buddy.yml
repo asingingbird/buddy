@@ -1,0 +1,68 @@
+# Flatpak manifest for Buddy.
+#
+# Repackages the prebuilt `flutter build linux --release` bundle; the Flutter
+# SDK is not available inside flatpak-builder's offline sandbox. The bundle is
+# fed in as a directory source at build/linux/flatpak-bundle, a copy that
+# linux/packaging/prepare_bundle.sh made relocatable (the same preparation the
+# .deb gets), so this manifest never downloads the app.
+#
+# Runtime: GNOME 50. It carries glibc 2.42, above the 2.38 the bundled
+# libraries need (measured with objdump -T), plus GTK 3, libsecret, GStreamer,
+# PulseAudio, Vulkan and GL — everything the bundle links. That is why the
+# Flatpak runs on distributions the .deb cannot (Ubuntu 22.04, Debian 12, …).
+app-id: io.github.asingingbird.buddy
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+command: buddy
+
+finish-args:
+  # Display. Flutter's GTK embedder speaks Wayland natively; fallback-x11 only
+  # grants X11 when no Wayland socket exists, so X11 stays closed otherwise.
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # GPU: GL rendering and Vulkan for on-device models.
+  - --device=dri
+  # Every provider is reached over the network.
+  - --share=network
+  # Microphone (voice input, calls) and playback (read-aloud, calls).
+  - --socket=pulseaudio
+  # Files reach the app through the file-chooser and file-transfer portals, so no
+  # --filesystem grant is needed.
+
+modules:
+  - name: buddy
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/buddy /app/bin
+      - cp -a bundle/. /app/lib/buddy/
+      - ln -s ../lib/buddy/buddy /app/bin/buddy
+      - install -Dm644 io.github.asingingbird.buddy.desktop
+          /app/share/applications/io.github.asingingbird.buddy.desktop
+      - install -Dm644 app_icon.png
+          /app/share/icons/hicolor/512x512/apps/io.github.asingingbird.buddy.png
+      - install -Dm644 io.github.asingingbird.buddy.metainfo.xml
+          /app/share/metainfo/io.github.asingingbird.buddy.metainfo.xml
+      - install -Dm644 io.github.asingingbird.buddy.xml
+          /app/share/mime/packages/io.github.asingingbird.buddy.xml
+      - install -Dm644 -t /app/share/licenses/io.github.asingingbird.buddy
+          LICENSE NOTICE THIRD_PARTY_NOTICES.md
+    sources:
+      - type: dir
+        path: ../../../build/linux/flatpak-bundle
+        dest: bundle
+      - type: file
+        path: ../../runner/resources/io.github.asingingbird.buddy.desktop
+      - type: file
+        path: ../../runner/resources/io.github.asingingbird.buddy.xml
+      - type: file
+        path: ../../runner/resources/app_icon.png
+      - type: file
+        path: io.github.asingingbird.buddy.metainfo.xml
+      - type: file
+        path: ../../../LICENSE
+      - type: file
+        path: ../../../NOTICE
+      - type: file
+        path: ../../../THIRD_PARTY_NOTICES.md

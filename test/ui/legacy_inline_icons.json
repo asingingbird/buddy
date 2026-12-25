@@ -1,0 +1,22 @@
+{
+  "lib/features/agents/agent_editor_screen.dart": {"close": 1},
+  "lib/features/agents/workshop/workshop_options_bar.dart": {"lock_outline": 1},
+  "lib/features/call/call_screen.dart": {"lightbulb": 1, "lightbulb_outline": 1, "call_end": 1, "mic_off": 3, "mic_none": 1, "replay": 1, "tune": 1, "translate": 1, "record_voice_over_outlined": 1, "graphic_eq": 1, "check_circle_outline": 1, "edit_outlined": 1, "expand_less": 1, "expand_more": 1, "auto_fix_high": 1, "hourglass_empty": 1, "play_arrow": 1},
+  "lib/features/call/call_voices.dart": {"face_3": 1, "face_6": 1},
+  "lib/features/convert/convert_screen.dart": {"swap_calls": 2, "expand_less": 1, "expand_more": 1, "arrow_drop_down": 1, "refresh": 1},
+  "lib/features/dictionary/dictionary_screen.dart": {"clear": 1},
+  "lib/features/scribe/scribe_screen.dart": {"expand_less": 1, "expand_more": 1, "close": 1, "subject": 1, "auto_fix_high": 1, "edit_outlined": 1, "tips_and_updates_outlined": 2},
+  "lib/features/settings/cloud_speech_models_section.dart": {"cloud_queue": 1, "cloud_download_outlined": 1, "add": 1},
+  "lib/features/settings/general_settings_screen.dart": {"language": 1, "cloud_download_outlined": 1, "arrow_forward": 1},
+  "lib/features/settings/navigation_settings_screen.dart": {"add": 1},
+  "lib/features/settings/voice_settings_screen.dart": {"stream": 1, "language": 1, "speed": 1, "record_voice_over": 1},
+  "lib/features/translate/translate_screen.dart": {"swap_calls": 1},
+  "lib/features/voice/mic_button.dart": {"play_arrow": 1, "pause": 1, "language": 1},
+  "lib/features/weather/tool_error_view.dart": {"cloud_off_outlined": 1},
+  "lib/features/weather/weather_panel.dart": {"refresh": 1, "arrow_upward": 1, "arrow_downward": 1, "water_drop_outlined": 1, "air": 1, "wb_sunny_outlined": 1, "speed": 1, "visibility_outlined": 1, "thermostat": 1, "eco_outlined": 1, "wb_twilight": 1, "nights_stay_outlined": 1, "water_drop": 3},
+  "lib/features/weather/weather_screen.dart": {"clear": 1, "add": 1, "edit_outlined": 1, "delete_outline": 1, "drag_indicator": 1, "location_on_outlined": 1, "chevron_right": 1, "wb_sunny": 1, "wb_cloudy": 1, "cloud": 1, "grain": 1, "water_drop": 1, "thunderstorm": 1, "ac_unit": 1},
+  "lib/ui/widgets/fold_card.dart": {"expand_less": 1, "expand_more": 1, "refresh": 1},
+  "lib/ui/widgets/markdown_remote_content.dart": {"image_outlined": 1},
+  "lib/ui/widgets/menu_picker_field.dart": {"check": 1},
+  "lib/ui/widgets/tag_color_swatch.dart": {"check": 1}
+}

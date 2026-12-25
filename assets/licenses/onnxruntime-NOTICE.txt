@@ -1,0 +1,26 @@
+ONNX Runtime, by Microsoft (MIT license below)
+==============================================
+
+Buddy ships ONNX Runtime 1.28.2 as built by sherpa-onnx
+(https://github.com/csukuangfj/onnxruntime-libs/releases/tag/v1.28.2):
+libonnxruntime on Android and Linux, onnxruntime.dll on Windows, and linked
+into the sherpa-onnx library on macOS and iOS. On macOS it also ships
+Microsoft's ONNX Runtime 1.27.0 release, which dart_onnx downloads, and on
+iOS Microsoft's ONNX Runtime 1.24.3 release (the onnxruntime-c CocoaPod),
+linked into the app for text recognition.
+Source: https://github.com/microsoft/onnxruntime/tree/v1.28.2,
+https://github.com/microsoft/onnxruntime/tree/v1.27.0
+and https://github.com/microsoft/onnxruntime/tree/v1.24.3
+
+ONNX Runtime contains third-party components. Their notices are ONNX
+Runtime's ThirdPartyNotices.txt, reproduced after the MIT license below; the
+file is identical in 1.24.3, 1.27.0 and 1.28.2.
+
+Eigen (MPL-2.0) in ONNX Runtime
+-------------------------------
+All three releases build Eigen at commit 1d8b82b0740839c0de7f1242a3585e3390ff5f33,
+pinned in ONNX Runtime's cmake/deps.txt. Its source code is available without
+charge at:
+https://github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33/eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip
+Your rights to this covered source are governed by the Mozilla Public License,
+version 2.0, whose full text is in the Eigen entry of the notices below.

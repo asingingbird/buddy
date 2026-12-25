@@ -1,0 +1,225 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 913067,
+    "osm_key": "place",
+    "osm_value": "state",
+    "type": "state",
+    "name": "上海市",
+    "country": "中国",
+    "countrycode": "CN",
+    "extent": [
+     118.6001842,
+     33.4431436,
+     123.225706,
+     30.6693672
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4700152,
+     31.2312707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 7161749775,
+    "osm_key": "railway",
+    "osm_value": "station",
+    "type": "house",
+    "name": "上海",
+    "street": "上海火车站南广场",
+    "district": "天目西路街道",
+    "city": "静安区",
+    "state": "上海市",
+    "country": "中国",
+    "postcode": "200070",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4511645,
+     31.2515568
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 778910398,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "district",
+    "name": "上海市",
+    "city": "黄浦区",
+    "state": "上海市",
+    "country": "中国",
+    "postcode": "200001",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4691024,
+     31.2323437
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 1286524267,
+    "osm_key": "landuse",
+    "osm_value": "commercial",
+    "type": "locality",
+    "name": "上海联想创新科技园",
+    "district": "张江镇",
+    "city": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "countrycode": "CN",
+    "extent": [
+     121.5806119,
+     31.205667,
+     121.5820139,
+     31.2038962
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.5813305,
+     31.2046185
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 156311798,
+    "osm_key": "leisure",
+    "osm_value": "sports_centre",
+    "type": "house",
+    "housenumber": "2000",
+    "name": "上海国际赛车场",
+    "street": "伊宁路",
+    "district": "安亭镇",
+    "city": "嘉定区",
+    "state": "上海市",
+    "country": "中国",
+    "postcode": "201814",
+    "countrycode": "CN",
+    "extent": [
+     121.2113016,
+     31.3470719,
+     121.2302692,
+     31.3338266
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.2195976,
+     31.3399793
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 19842271,
+    "osm_key": "aeroway",
+    "osm_value": "aerodrome",
+    "type": "house",
+    "name": "上海浦东国际机场",
+    "district": "祝桥镇",
+    "city": "浦东新区",
+    "state": "上海市",
+    "country": "中国",
+    "countrycode": "CN",
+    "extent": [
+     121.7755101,
+     31.1746791,
+     121.8540946,
+     31.1106505
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.8041131,
+     31.1427359
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "N",
+    "osm_id": 13479507036,
+    "osm_key": "information",
+    "osm_value": "terminal",
+    "type": "house",
+    "name": "上海航空",
+    "street": "翔鹰四路",
+    "district": "禄口街道",
+    "city": "南京市",
+    "state": "江苏省",
+    "country": "中国",
+    "countrycode": "CN"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.8713208,
+     31.7331977
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 144183801,
+    "osm_key": "amenity",
+    "osm_value": "university",
+    "type": "house",
+    "housenumber": "1954",
+    "name": "上海交通大学（徐汇校区）",
+    "street": "华山路",
+    "district": "天平路街道",
+    "city": "上海",
+    "state": "上海",
+    "country": "中国",
+    "postcode": "200030",
+    "countrycode": "CN",
+    "extent": [
+     121.42389,
+     31.2034691,
+     121.4320796,
+     31.1982856
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4283949,
+     31.2008911
+    ]
+   }
+  }
+ ]
+}

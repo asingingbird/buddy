@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Buddy
+GenericName=AI Assistant
+GenericName[zh_CN]=AI 助手
+Comment=Bring-your-own-key AI assistant
+Comment[zh_CN]=使用自备 API 密钥的 AI 助手
+Exec=buddy %F
+MimeType=application/x-buddy-backup;application/x-buddy-share;
+Icon=io.github.asingingbird.buddy
+Terminal=false
+Categories=Utility;
+StartupWMClass=io.github.asingingbird.buddy
